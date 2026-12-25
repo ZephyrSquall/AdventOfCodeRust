@@ -1,31 +1,31 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use std::cmp::min_by_key;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 17,
     title: "No Such Thing as Too Much",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     solve(input, 150, false)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     solve(input, 150, true)
 }
 
-fn solve(input: &str, target_litres: u32, is_min_containers: bool) -> Solution {
+fn solve(input: &str, target_litres: u32, is_min_containers: bool) -> u32 {
     let containers = input
         .lines()
         .map(|line| line.parse().expect("Line should contain a valid number"))
         .collect::<Vec<_>>();
 
     if is_min_containers {
-        Solution::U32(get_fitting_min_combinations(&containers, target_litres, 0, 0, 0).count)
+        get_fitting_min_combinations(&containers, target_litres, 0, 0, 0).count
     } else {
-        Solution::U32(get_fitting_combinations(&containers, target_litres, 0, 0))
+        get_fitting_combinations(&containers, target_litres, 0, 0)
     }
 }
 
@@ -150,7 +150,7 @@ mod test {
                 25,
                 false
             ),
-            Solution::U8(4)
+            4
         );
     }
 
@@ -167,7 +167,7 @@ mod test {
                 25,
                 true
             ),
-            Solution::U8(3)
+            3
         );
     }
 }

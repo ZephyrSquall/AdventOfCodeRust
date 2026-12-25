@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashSet;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 15,
     title: "Warehouse Woes",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     #[derive(PartialEq)]
     enum Tile {
         Wall,
@@ -128,10 +128,10 @@ fn solve_1(input: &str) -> Solution {
             }
         }
     }
-    Solution::USize(gps_sum)
+    gps_sum
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> usize {
     #[derive(PartialEq, Clone)]
     enum Tile {
         Wall,
@@ -365,7 +365,7 @@ fn solve_2(input: &str) -> Solution {
             }
         }
     }
-    Solution::USize(gps_sum)
+    gps_sum
 }
 
 #[derive(Clone, PartialEq, Eq, Hash)]
@@ -405,7 +405,7 @@ vvv<<^>^v^^><<>>><>^<<><^vv^^<>vvv<>><^^v>^>vv<>v<<<<v<^v>^<^^>>>^<v<v
 ^^>vv<^v^v<vv>^<><v<^v>^^^>>>^^vvv^>vvv<>>>^<^>>>>>^<<^v>^vvv<>^<><<v>
 v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^"
             ),
-            Solution::U16(10092)
+            10092
         );
     }
     #[test]
@@ -424,7 +424,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^"
 
 <^^>>>vv<v>>v<<"
             ),
-            Solution::U16(2028)
+            2028
         );
     }
 
@@ -455,7 +455,7 @@ vvv<<^>^v^^><<>>><>^<<><^vv^^<>vvv<>><^^v>^>vv<>v<<<<v<^v>^<^^>>>^<v<v
 ^^>vv<^v^v<vv>^<><v<^v>^^^>>>^^vvv^>vvv<>>>^<^>>>>>^<<^v>^vvv<>^<><<v>
 v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^"
             ),
-            Solution::U16(9021)
+            9021
         );
     }
 }

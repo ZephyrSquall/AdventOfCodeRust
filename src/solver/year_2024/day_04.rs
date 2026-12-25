@@ -1,13 +1,13 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 4,
     title: "Ceres Search",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let letters = get_letters(input);
 
     // Iterate over every character in the letters array. Ignore all characters other than 'X'. When
@@ -93,10 +93,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(xmas_appearances)
+    xmas_appearances
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let letters = get_letters(input);
 
     // Iterate over every character in the letters array, except for those in the first row, last
@@ -156,7 +156,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(cross_mas_appearances)
+    cross_mas_appearances
 }
 
 // Create a vector of vectors (an array) to store each character in its original position.
@@ -193,7 +193,7 @@ SAXAMASAAA
 MAMMMXMMMM
 MXMXAXMASX"
             ),
-            Solution::U8(18)
+            18
         );
     }
 
@@ -213,7 +213,7 @@ SAXAMASAAA
 MAMMMXMMMM
 MXMXAXMASX"
             ),
-            Solution::U8(9)
+            9
         );
     }
 }

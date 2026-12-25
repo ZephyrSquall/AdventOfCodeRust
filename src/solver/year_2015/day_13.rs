@@ -1,4 +1,4 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 use rustc_hash::FxHashSet;
 
@@ -6,17 +6,16 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 13,
     title: "Knights of the Dinner Table",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i32 {
     let (attendees, relationships) = get_attendees_and_relationships(input);
 
-    let greatest_total_happiness = get_greatest_total_happiness(&attendees, &relationships);
-    Solution::I32(greatest_total_happiness)
+    get_greatest_total_happiness(&attendees, &relationships)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i32 {
     let (mut attendees, mut relationships) = get_attendees_and_relationships(input);
 
     for attendee in &attendees {
@@ -33,8 +32,7 @@ fn solve_2(input: &str) -> Solution {
     }
     attendees.insert("Me");
 
-    let greatest_total_happiness = get_greatest_total_happiness(&attendees, &relationships);
-    Solution::I32(greatest_total_happiness)
+    get_greatest_total_happiness(&attendees, &relationships)
 }
 
 struct Relationship<'a, 'b> {
@@ -159,7 +157,7 @@ David would gain 46 happiness units by sitting next to Alice.
 David would lose 7 happiness units by sitting next to Bob.
 David would gain 41 happiness units by sitting next to Carol."
             ),
-            Solution::U16(330)
+            330
         );
     }
 }

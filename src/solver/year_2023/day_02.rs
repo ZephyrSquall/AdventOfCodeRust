@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use std::cmp::max;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2023,
     day: 2,
     title: "Cube Conundrum",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let mut possible_game_id_sum = 0;
 
     for line in input.lines() {
@@ -57,10 +57,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(possible_game_id_sum)
+    possible_game_id_sum
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let mut power_sum = 0;
 
     for line in input.lines() {
@@ -100,7 +100,7 @@ fn solve_2(input: &str) -> Solution {
         power_sum += power;
     }
 
-    Solution::U32(power_sum)
+    power_sum
 }
 
 #[cfg(test)]
@@ -118,7 +118,7 @@ Game 3: 8 green, 6 blue, 20 red; 5 blue, 4 red, 13 green; 5 green, 1 red
 Game 4: 1 green, 3 red, 6 blue; 3 green, 6 red; 3 green, 15 blue, 14 red
 Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green"
             ),
-            Solution::U8(8)
+            8
         );
     }
 
@@ -133,7 +133,7 @@ Game 3: 8 green, 6 blue, 20 red; 5 blue, 4 red, 13 green; 5 green, 1 red
 Game 4: 1 green, 3 red, 6 blue; 3 green, 6 red; 3 green, 15 blue, 14 red
 Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green"
             ),
-            Solution::U16(2286)
+            2286
         );
     }
 }

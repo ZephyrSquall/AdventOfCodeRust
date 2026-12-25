@@ -1,13 +1,13 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2016,
     day: 2,
     title: "Bathroom Security",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> String {
     const KEYPAD: [[char; 3]; 3] = [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9']];
     const X_LEN: usize = KEYPAD[0].len();
     const Y_LEN: usize = KEYPAD.len();
@@ -43,10 +43,10 @@ fn solve_1(input: &str) -> Solution {
         code.push(KEYPAD[y][x]);
     }
 
-    Solution::String(code.into_iter().collect())
+    code.into_iter().collect()
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> String {
     // None is used to represent space that can't be moved into. The whole keypad is surrounded by
     // edges of None so no other bound checking is required.
     const KEYPAD: [[Option<char>; 7]; 7] = [
@@ -103,7 +103,7 @@ fn solve_2(input: &str) -> Solution {
         code.push(KEYPAD[y][x].expect("The keypad position should never move onto a None"));
     }
 
-    Solution::String(code.into_iter().collect())
+    code.into_iter().collect()
 }
 
 #[cfg(test)]
@@ -120,7 +120,7 @@ RRDDD
 LURDL
 UUUUD"
             ),
-            Solution::U16(1985)
+            "1985"
         );
     }
 
@@ -134,7 +134,7 @@ RRDDD
 LURDL
 UUUUD"
             ),
-            Solution::String("5DB3".to_string())
+            "5DB3"
         );
     }
 }

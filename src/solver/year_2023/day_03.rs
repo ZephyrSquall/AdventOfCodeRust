@@ -1,11 +1,11 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use std::collections::VecDeque;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2023,
     day: 3,
     title: "Gear Ratios",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
 fn part_number_from_digits<'a>(digits: impl Iterator<Item = &'a char>) -> u32 {
@@ -15,7 +15,7 @@ fn part_number_from_digits<'a>(digits: impl Iterator<Item = &'a char>) -> u32 {
         .expect("digits array should not be empty")
 }
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     fn is_symbol(c: char) -> bool {
         !(c.is_ascii_digit() || c == '.')
     }
@@ -115,10 +115,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(part_number_sum)
+    part_number_sum
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     fn get_gear_ratio(grid: &[Vec<char>], x: usize, y: usize) -> u32 {
         let mut adjacent_part_numbers = Vec::with_capacity(2);
         // There are three adjacent positions above the '*'. If the middle position (the one
@@ -270,7 +270,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(gear_ratio_sum)
+    gear_ratio_sum
 }
 
 #[cfg(test)]
@@ -293,7 +293,7 @@ mod test {
 ...$.*....
 .664.598.."
             ),
-            Solution::U16(4361)
+            4361
         );
     }
 
@@ -313,7 +313,7 @@ mod test {
 ...$.*....
 .664.598.."
             ),
-            Solution::U32(467_835)
+            467_835
         );
     }
 }

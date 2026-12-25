@@ -1,13 +1,13 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2025,
     day: 4,
     title: "Printing Department",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u16 {
     let grid = get_grid(input);
     let mut accessible_rolls_of_paper = 0;
 
@@ -21,10 +21,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U16(accessible_rolls_of_paper)
+    accessible_rolls_of_paper
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u16 {
     let mut grid = get_grid(input);
     let mut removed_rolls_of_paper = 0;
     let mut is_unchanged = false;
@@ -44,7 +44,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U16(removed_rolls_of_paper)
+    removed_rolls_of_paper
 }
 
 fn get_grid(input: &str) -> Vec<Vec<bool>> {
@@ -100,7 +100,7 @@ mod test {
 .@@@@@@@@.
 @.@.@@@.@."
             ),
-            Solution::U8(13)
+            13
         );
     }
 
@@ -120,7 +120,7 @@ mod test {
 .@@@@@@@@.
 @.@.@@@.@."
             ),
-            Solution::U8(43)
+            43
         );
     }
 }

@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 12,
     title: "Garden Groups",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     // Find the perimeter and area of the region containing the farm_plant at (x, y). This also
     // mutates farm_visited to set every square in this region to true, so it isn't visited twice.
     fn find_region_perimeter_and_area(
@@ -125,10 +125,10 @@ fn solve_1(input: &str) -> Solution {
             }
         }
     }
-    Solution::U32(total_fencing_price)
+    total_fencing_price
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     enum Direction {
         North,
         East,
@@ -530,7 +530,7 @@ fn solve_2(input: &str) -> Solution {
             }
         }
     }
-    Solution::U32(total_fencing_price)
+    total_fencing_price
 }
 
 fn get_farm_and_farm_visited_and_lens(
@@ -568,7 +568,7 @@ BBCD
 BBCC
 EEEC"
             ),
-            Solution::U8(140)
+            140
         );
     }
     #[test]
@@ -582,7 +582,7 @@ OOOOO
 OXOXO
 OOOOO"
             ),
-            Solution::U16(772)
+            772
         );
     }
     #[test]
@@ -601,7 +601,7 @@ MIIIIIJJEE
 MIIISIJEEE
 MMMISSJEEE"
             ),
-            Solution::U16(1930)
+            1930
         );
     }
 
@@ -615,7 +615,7 @@ BBCD
 BBCC
 EEEC"
             ),
-            Solution::U8(80)
+            80
         );
     }
     #[test]
@@ -629,7 +629,7 @@ OOOOO
 OXOXO
 OOOOO"
             ),
-            Solution::U16(436)
+            436
         );
     }
     #[test]
@@ -643,7 +643,7 @@ EEEEE
 EXXXX
 EEEEE"
             ),
-            Solution::U8(236)
+            236
         );
     }
     #[test]
@@ -658,7 +658,7 @@ ABBAAA
 ABBAAA
 AAAAAA"
             ),
-            Solution::U16(368)
+            368
         );
     }
     #[test]
@@ -677,7 +677,7 @@ MIIIIIJJEE
 MIIISIJEEE
 MMMISSJEEE"
             ),
-            Solution::U16(1206)
+            1206
         );
     }
 }

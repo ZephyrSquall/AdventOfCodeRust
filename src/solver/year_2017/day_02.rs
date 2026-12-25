@@ -1,14 +1,14 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 2,
     title: "Corruption Checksum",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i32 {
     let mut checksum = 0;
 
     for line in input.lines() {
@@ -28,10 +28,10 @@ fn solve_1(input: &str) -> Solution {
         checksum += largest_int - smallest_int;
     }
 
-    Solution::I32(checksum)
+    checksum
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i32 {
     let mut checksum = 0;
 
     for line in input.lines() {
@@ -49,7 +49,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::I32(checksum)
+    checksum
 }
 
 #[cfg(test)]
@@ -65,7 +65,7 @@ mod test {
 7 5 3
 2 4 6 8"
             ),
-            Solution::U8(18)
+            18
         );
     }
 
@@ -78,7 +78,7 @@ mod test {
 9 4 7 3
 3 8 6 5"
             ),
-            Solution::U8(9)
+            9
         );
     }
 }

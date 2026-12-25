@@ -1,24 +1,24 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use std::collections::VecDeque;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 16,
     title: "Permutation Promenade",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> String {
     let mut dancers = VecDeque::from([
         'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p',
     ]);
 
     dance(&mut dancers, input);
 
-    Solution::String(dancers.iter().collect())
+    dancers.iter().collect()
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> String {
     // The positions the dancers are in after each dance loops quickly. By identifying the loop
     // size, most dances can be skipped.
     let mut dancers = VecDeque::from([
@@ -40,7 +40,7 @@ fn solve_2(input: &str) -> Solution {
         dance(&mut dancers, input);
     }
 
-    Solution::String(dancers.iter().collect())
+    dancers.iter().collect()
 }
 
 fn dance(dancers: &mut VecDeque<char>, input: &str) {

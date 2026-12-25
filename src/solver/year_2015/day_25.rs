@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 25,
     title: "Let It Snow",
-    part_solvers: &[solve_1],
+    part_solvers: &[&solve_1],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u64 {
     // Get the target row and column from the puzzle input.
     let input_start_trimmed = input.trim_start_matches(
         "To continue, please consult the code grid in the manual.  Enter the code at row ",
@@ -42,7 +42,7 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U64(code)
+    code
 }
 
 #[cfg(test)]
@@ -52,6 +52,11 @@ mod test {
     // This test is created from the last example value given in the table of examples.
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("To continue, please consult the code grid in the manual.  Enter the code at row 6, column 6."), Solution::U32(27_995_004));
+        assert_eq!(
+            solve_1(
+                "To continue, please consult the code grid in the manual.  Enter the code at row 6, column 6."
+            ),
+            27_995_004
+        );
     }
 }

@@ -1,4 +1,4 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 use std::cmp::min;
 
@@ -6,10 +6,10 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 24,
     title: "It Hangs in the Balance",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u64 {
     let (package_weights, package_weights_sum) = get_package_weights_and_sum(input);
 
     // Since the total weight never changes and the weight is divided evenly among the three groups,
@@ -79,10 +79,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U64(minimum_quantum_entanglement)
+    minimum_quantum_entanglement
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     let (package_weights, package_weights_sum) = get_package_weights_and_sum(input);
 
     // This time it is assumed the sum of all package weights is divisible by 4.
@@ -147,7 +147,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U64(minimum_quantum_entanglement)
+    minimum_quantum_entanglement
 }
 
 fn get_package_weights_and_sum(input: &str) -> (Vec<u64>, u64) {
@@ -183,7 +183,7 @@ mod test {
 10
 11"
             ),
-            Solution::U8(99)
+            99
         );
     }
 
@@ -203,7 +203,7 @@ mod test {
 10
 11"
             ),
-            Solution::U8(44)
+            44
         );
     }
 }

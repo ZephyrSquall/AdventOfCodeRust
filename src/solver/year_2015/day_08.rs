@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 8,
     title: "Matchsticks",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     // Tracking the absolute number of characters in code and characters in memory is unnecessary,
     // only the difference between them matters.
     let mut character_difference = 0;
@@ -42,10 +42,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(character_difference)
+    character_difference
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     // Tracking the absolute number of characters in the encoded string code and characters in the
     // original string is unnecessary, only the difference between them matters.
     let mut character_difference = 0;
@@ -66,7 +66,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(character_difference)
+    character_difference
 }
 
 #[cfg(test)]
@@ -76,42 +76,42 @@ mod test {
     #[test]
     fn example1_1() {
         // Input string is: ""
-        assert_eq!(solve_1("\"\""), Solution::U8(2));
+        assert_eq!(solve_1("\"\""), 2);
     }
     #[test]
     fn example1_2() {
         // Input string is: "abc"
-        assert_eq!(solve_1("\"abc\""), Solution::U8(2));
+        assert_eq!(solve_1("\"abc\""), 2);
     }
     #[test]
     fn example1_3() {
         // Input string is: "aaa\"aaa"
-        assert_eq!(solve_1("\"aaa\\\"aaa\""), Solution::U8(3));
+        assert_eq!(solve_1("\"aaa\\\"aaa\""), 3);
     }
     #[test]
     fn example1_4() {
         // Input string is: "\x27"
-        assert_eq!(solve_1("\"\\x27\""), Solution::U8(5));
+        assert_eq!(solve_1("\"\\x27\""), 5);
     }
 
     #[test]
     fn example2_1() {
         // Input string is: ""
-        assert_eq!(solve_2("\"\""), Solution::U8(4));
+        assert_eq!(solve_2("\"\""), 4);
     }
     #[test]
     fn example2_2() {
         // Input string is: "abc"
-        assert_eq!(solve_2("\"abc\""), Solution::U8(4));
+        assert_eq!(solve_2("\"abc\""), 4);
     }
     #[test]
     fn example2_3() {
         // Input string is: "aaa\"aaa"
-        assert_eq!(solve_2("\"aaa\\\"aaa\""), Solution::U8(6));
+        assert_eq!(solve_2("\"aaa\\\"aaa\""), 6);
     }
     #[test]
     fn example2_4() {
         // Input string is: "\x27"
-        assert_eq!(solve_2("\"\\x27\""), Solution::U8(5));
+        assert_eq!(solve_2("\"\\x27\""), 5);
     }
 }

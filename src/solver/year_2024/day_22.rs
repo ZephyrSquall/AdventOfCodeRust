@@ -1,4 +1,4 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::collections::VecDeque;
 
@@ -6,10 +6,10 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 22,
     title: "Monkey Market",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i64 {
     // Get the sum of the 2000th secret numbers.
     let mut final_secret_number_sum = 0;
     for mut secret_number in input
@@ -22,10 +22,10 @@ fn solve_1(input: &str) -> Solution {
         final_secret_number_sum += secret_number;
     }
 
-    Solution::I64(final_secret_number_sum)
+    final_secret_number_sum
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i64 {
     // Use a hash map to store the total number of bananas acquired so far for every possible
     // sequence of four changes.
     let mut bananas_from_pattern = FxHashMap::default();
@@ -73,7 +73,7 @@ fn solve_2(input: &str) -> Solution {
         .max()
         .expect("Map should have at least one value");
 
-    Solution::I64(*best_bananas)
+    *best_bananas
 }
 
 // Get the next secret number with the provided pseudorandom algorithm.
@@ -106,7 +106,7 @@ mod test {
 100
 2024"
             ),
-            Solution::U32(37_327_623)
+            37_327_623
         );
     }
 
@@ -120,7 +120,7 @@ mod test {
 3
 2024"
             ),
-            Solution::U8(23)
+            23
         );
     }
 }

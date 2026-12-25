@@ -1,14 +1,14 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use std::str::Chars;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 12,
     title: "JSAbacusFramework.io",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i64 {
     let mut digits = Vec::new();
     let mut is_negative = false;
     let mut sum = 0;
@@ -36,10 +36,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::I64(sum)
+    sum
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i64 {
     // A "structure" is either an object or array within the JSON. Which one it is is specified by
     // the "is_object" argument. Both structures read and count numbers in the same way and so can
     // reuse most of their code; the only differences between processing objects and arrays is that
@@ -112,11 +112,7 @@ fn solve_2(input: &str) -> Solution {
             }
         }
 
-        if has_found_red {
-            0
-        } else {
-            sum
-        }
+        if has_found_red { 0 } else { sum }
     }
 
     let mut char_iter = input.chars();
@@ -128,7 +124,7 @@ fn solve_2(input: &str) -> Solution {
         '[' => count_numbers_in_structure(&mut char_iter, false, false),
         _ => panic!("First character should indicate the start of an object or array"),
     };
-    Solution::I64(sum)
+    sum
 }
 
 // Takes an array of digits and converts them into the number formed by concatenating the digits.
@@ -150,54 +146,51 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("[1,2,3]"), Solution::U8(6));
+        assert_eq!(solve_1("[1,2,3]"), 6);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve_1("{\"a\":2,\"b\":4}"), Solution::U8(6));
+        assert_eq!(solve_1("{\"a\":2,\"b\":4}"), 6);
     }
     #[test]
     fn example1_3() {
-        assert_eq!(solve_1("[[[3]]]"), Solution::U8(3));
+        assert_eq!(solve_1("[[[3]]]"), 3);
     }
     #[test]
     fn example1_4() {
-        assert_eq!(solve_1("{\"a\":{\"b\":4},\"c\":-1}"), Solution::U8(3));
+        assert_eq!(solve_1("{\"a\":{\"b\":4},\"c\":-1}"), 3);
     }
     #[test]
     fn example1_5() {
-        assert_eq!(solve_1("{\"a\":[-1,1]}"), Solution::U8(0));
+        assert_eq!(solve_1("{\"a\":[-1,1]}"), 0);
     }
     #[test]
     fn example1_6() {
-        assert_eq!(solve_1("[-1,{\"a\":1}]"), Solution::U8(0));
+        assert_eq!(solve_1("[-1,{\"a\":1}]"), 0);
     }
     #[test]
     fn example1_7() {
-        assert_eq!(solve_1("[]"), Solution::U8(0));
+        assert_eq!(solve_1("[]"), 0);
     }
     #[test]
     fn example1_8() {
-        assert_eq!(solve_1("{}"), Solution::U8(0));
+        assert_eq!(solve_1("{}"), 0);
     }
 
     #[test]
     fn example2_1() {
-        assert_eq!(solve_2("[1,2,3]"), Solution::U8(6));
+        assert_eq!(solve_2("[1,2,3]"), 6);
     }
     #[test]
     fn example2_2() {
-        assert_eq!(solve_2("[1,{\"c\":\"red\",\"b\":2},3]"), Solution::U8(4));
+        assert_eq!(solve_2("[1,{\"c\":\"red\",\"b\":2},3]"), 4);
     }
     #[test]
     fn example2_3() {
-        assert_eq!(
-            solve_2("{\"d\":\"red\",\"e\":[1,2,3,4],\"f\":5}"),
-            Solution::U8(0)
-        );
+        assert_eq!(solve_2("{\"d\":\"red\",\"e\":[1,2,3,4],\"f\":5}"), 0);
     }
     #[test]
     fn example2_4() {
-        assert_eq!(solve_2("[1,\"red\",5]"), Solution::U8(6));
+        assert_eq!(solve_2("[1,\"red\",5]"), 6);
     }
 }

@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 15,
     title: "Dueling Generators",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     fn generate_next(value: u64, factor: u64) -> u64 {
         (value * factor) % 2_147_483_647
     }
@@ -28,10 +28,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(judge_count)
+    judge_count
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     // generate_next now takes a closure as a third argument that returns true when the generator's
     // condition is satisfied.
     fn generate_next<F: Fn(u64) -> bool>(mut value: u64, factor: u64, condition: F) -> u64 {
@@ -55,7 +55,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(judge_count)
+    judge_count
 }
 
 fn get_generator_starting_values(input: &str) -> (u64, u64) {
@@ -95,7 +95,7 @@ mod test {
 Generator A starts with 65
 Generator B starts with 8921"
             ),
-            Solution::U16(588)
+            588
         );
     }
 
@@ -107,7 +107,7 @@ Generator B starts with 8921"
 Generator A starts with 65
 Generator B starts with 8921"
             ),
-            Solution::U16(309)
+            309
         );
     }
 }

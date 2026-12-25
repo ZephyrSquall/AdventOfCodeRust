@@ -1,22 +1,22 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use std::cmp::{Ordering, max};
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2025,
     day: 2,
     title: "Gift Shop",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
 // These solutions make extensive use of the property that, in base 10, the number of digits in x is
 // given by x.ilog10() + 1.
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u64 {
     let ranges = get_ranges(input);
-    Solution::U64(solve_with_repetitions(&ranges, 2, false))
+    solve_with_repetitions(&ranges, 2, false)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     let ranges = get_ranges(input);
 
     // Find the number of digits in the largest number in the puzzle input. This gives an upper
@@ -34,7 +34,7 @@ fn solve_2(input: &str) -> Solution {
         invalid_id_sum += solve_with_repetitions(&ranges, repetitions, true);
     }
 
-    Solution::U64(invalid_id_sum)
+    invalid_id_sum
 }
 
 fn get_ranges(input: &str) -> Vec<(u64, u64)> {
@@ -234,7 +234,7 @@ mod test {
             solve_1(
                 "11-22,95-115,998-1012,1188511880-1188511890,222220-222224,1698522-1698528,446443-446449,38593856-38593862,565653-565659,824824821-824824827,2121212118-2121212124"
             ),
-            Solution::U32(1_227_775_554)
+            1_227_775_554
         );
     }
 
@@ -244,7 +244,7 @@ mod test {
             solve_2(
                 "11-22,95-115,998-1012,1188511880-1188511890,222220-222224,1698522-1698528,446443-446449,38593856-38593862,565653-565659,824824821-824824827,2121212118-2121212124"
             ),
-            Solution::U32(4_174_379_265)
+            4_174_379_265
         );
     }
 }

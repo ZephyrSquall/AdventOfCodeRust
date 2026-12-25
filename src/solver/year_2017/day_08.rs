@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 8,
     title: "I Heard You Like Registers",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i32 {
     let mut registers = FxHashMap::default();
 
     for line in input.lines() {
@@ -33,10 +33,10 @@ fn solve_1(input: &str) -> Solution {
         .values()
         .max()
         .expect("Error finding maximum value");
-    Solution::I32(*largest_register_ref)
+    *largest_register_ref
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i32 {
     let mut registers = FxHashMap::default();
     let mut largest_value = i32::MIN;
 
@@ -62,7 +62,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::I32(largest_value)
+    largest_value
 }
 
 enum Operation {
@@ -154,7 +154,7 @@ a inc 1 if b < 5
 c dec -10 if a >= 1
 c inc -20 if c == 10"
             ),
-            Solution::U8(1)
+            1
         );
     }
 
@@ -168,7 +168,7 @@ a inc 1 if b < 5
 c dec -10 if a >= 1
 c inc -20 if c == 10"
             ),
-            Solution::U8(10)
+            10
         );
     }
 }

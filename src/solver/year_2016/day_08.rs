@@ -1,19 +1,18 @@
+use crate::solver::AdventOfCode;
 use std::ops::IndexMut;
-
-use crate::solver::{AdventOfCode, Solution};
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2016,
     day: 8,
     title: "Two-Factor Authentication",
-    part_solvers: &[solve_1],
+    part_solvers: &[&solve_1],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let screen = generate_screen::<50, 6>(input);
     let lit_pixels = count_lit_pixels(&screen);
 
-    Solution::U32(lit_pixels)
+    lit_pixels
 }
 
 fn generate_screen<const X: usize, const Y: usize>(input: &str) -> [[bool; X]; Y] {

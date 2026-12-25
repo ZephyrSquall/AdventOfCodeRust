@@ -1,21 +1,21 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 13,
     title: "Claw Contraption",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i64 {
     solve(input, false)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i64 {
     solve(input, true)
 }
 
-fn solve(input: &str, has_fixed_unit_conversion_error: bool) -> Solution {
+fn solve(input: &str, has_fixed_unit_conversion_error: bool) -> i64 {
     // This refers to a two-dimensional mathematical vector, not Rust's vector type (which is
     // denoted Vec).
     #[derive(Clone, PartialEq)]
@@ -177,7 +177,7 @@ fn solve(input: &str, has_fixed_unit_conversion_error: bool) -> Solution {
         let claw_machine = ClawMachine::new(claw_machine, has_fixed_unit_conversion_error);
         tokens_to_win_all += claw_machine.tokens_to_win();
     }
-    Solution::I64(tokens_to_win_all)
+    tokens_to_win_all
 }
 
 #[cfg(test)]
@@ -205,7 +205,7 @@ Button A: X+69, Y+23
 Button B: X+27, Y+71
 Prize: X=18641, Y=10279"
             ),
-            Solution::U16(480)
+            480
         );
     }
 }

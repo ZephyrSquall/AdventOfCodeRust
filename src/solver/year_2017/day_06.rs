@@ -1,21 +1,21 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 6,
     title: "Memory Reallocation",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     solve(input, false)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> usize {
     solve(input, true)
 }
 
-fn solve(input: &str, get_loop_size: bool) -> Solution {
+fn solve(input: &str, get_loop_size: bool) -> usize {
     // Use the input to initialize the first bank configuration and bank history.
     let mut banks: Box<[u32]> = input
         .split_whitespace()
@@ -54,9 +54,9 @@ fn solve(input: &str, get_loop_size: bool) -> Solution {
             // The length of the bank history indicates how many steps have been taken. For part 2,
             // subtract the index of the start of the loop to get the number of steps in the loop.
             if get_loop_size {
-                return Solution::USize(banks_history.len() - loop_start_index);
+                return banks_history.len() - loop_start_index;
             }
-            return Solution::USize(banks_history.len());
+            return banks_history.len();
         }
 
         banks_history.push(banks.clone());
@@ -69,11 +69,11 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("0 2 7 0"), Solution::U8(5));
+        assert_eq!(solve_1("0 2 7 0"), 5);
     }
 
     #[test]
     fn example2_1() {
-        assert_eq!(solve_2("0 2 7 0"), Solution::U8(4));
+        assert_eq!(solve_2("0 2 7 0"), 4);
     }
 }

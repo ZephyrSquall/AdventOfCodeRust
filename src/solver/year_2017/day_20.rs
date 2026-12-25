@@ -1,14 +1,14 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 20,
     title: "Particle Swarm",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     // In the long term, position and velocity are irrelevant, as given enough time, eventually any
     // particle with a higher acceleration magnitude will end up with a higher velocity magnitude,
     // which in turn will eventually lead to a farther position from <0, 0, 0> (or any other finite
@@ -43,10 +43,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::USize(min_particle_id)
+    min_particle_id
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> usize {
     // This vector refers to a Euclidean vector (a value with a magnitude and direction), not the
     // type of a collection in Rust named Vec. It's postfixed with "3d" to make this distinction
     // more explicit.
@@ -132,7 +132,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::USize(particles.len())
+    particles.len()
 }
 
 #[cfg(test)]
@@ -147,7 +147,7 @@ mod test {
 p=<3,0,0>, v=<2,0,0>, a=<-1,0,0>
 p=<4,0,0>, v=<0,0,0>, a=<-2,0,0>"
             ),
-            Solution::U8(0)
+            0
         );
     }
 
@@ -161,7 +161,7 @@ p=<-4,0,0>, v=<2,0,0>, a=<0,0,0>
 p=<-2,0,0>, v=<1,0,0>, a=<0,0,0>
 p=<3,0,0>, v=<-1,0,0>, a=<0,0,0>"
             ),
-            Solution::U8(1)
+            1
         );
     }
 }

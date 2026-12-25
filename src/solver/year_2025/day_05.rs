@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use std::cmp::{max, min};
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2025,
     day: 5,
     title: "Cafeteria",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     let (ranges_str, ingredients_str) = input
         .split_once("\n\n")
         .expect("Input should have a double newline");
@@ -26,10 +26,10 @@ fn solve_1(input: &str) -> Solution {
         .filter(|ingredient| ranges.iter().any(|range| range.contains(*ingredient)))
         .count();
 
-    Solution::USize(fresh_count)
+    fresh_count
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     let ranges_str = input
         .split("\n\n")
         .next()
@@ -63,7 +63,7 @@ fn solve_2(input: &str) -> Solution {
         acc + (range.upper - range.lower)
     });
 
-    Solution::U64(fresh_count)
+    fresh_count
 }
 
 struct Range {
@@ -134,7 +134,7 @@ mod test {
 17
 32"
             ),
-            Solution::U8(3)
+            3
         );
     }
 
@@ -155,7 +155,7 @@ mod test {
 17
 32"
             ),
-            Solution::U8(14)
+            14
         );
     }
 }

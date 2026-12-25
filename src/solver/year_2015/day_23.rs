@@ -1,22 +1,22 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 23,
     title: "Opening the Turing Lock",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     solve(input, [0, 0])
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     solve(input, [1, 0])
 }
 
 // registers[0] is a, registers[1] is b.
-fn solve(input: &str, mut registers: [u32; 2]) -> Solution {
+fn solve(input: &str, mut registers: [u32; 2]) -> u32 {
     // Get all instructions.
     let mut instructions = Vec::new();
     for line in input.lines() {
@@ -49,7 +49,7 @@ fn solve(input: &str, mut registers: [u32; 2]) -> Solution {
         instruction.execute(&mut program_counter, &mut registers);
     }
 
-    Solution::U32(registers[1])
+    registers[1]
 }
 
 fn get_register_arg<'a>(mut instruction_iter: impl Iterator<Item = &'a str>) -> usize {
@@ -154,7 +154,7 @@ jio b, +2
 tpl b
 inc b"
             ),
-            Solution::U8(2)
+            2
         );
     }
 }

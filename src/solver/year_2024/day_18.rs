@@ -1,4 +1,4 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 // Temporarily allow dead code, as this solver is disabled for now for taking several minutes to
 // run. It will be re-enabled once a more optimized solution is found.
@@ -7,18 +7,18 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 18,
     title: "RAM Run",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     solve_1_with_grid(input, 70, 70, 1024)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> String {
     solve_2_with_grid(input, 70, 70)
 }
 
-fn solve_1_with_grid(input: &str, width: usize, height: usize, fallen_bytes: usize) -> Solution {
+fn solve_1_with_grid(input: &str, width: usize, height: usize, fallen_bytes: usize) -> usize {
     // true represents a safe byte, false represents a corrupted byte. Note that valid x values for
     // the bytes includes the width and valid y values for the bytes include the height, so the
     // lengths are actually width + 1 and height + 1.
@@ -41,10 +41,10 @@ fn solve_1_with_grid(input: &str, width: usize, height: usize, fallen_bytes: usi
     }
 
     let shortest_path = a_star(&bytes).expect("A valid path should have been found");
-    Solution::USize(shortest_path)
+    shortest_path
 }
 
-fn solve_2_with_grid(input: &str, width: usize, height: usize) -> Solution {
+fn solve_2_with_grid(input: &str, width: usize, height: usize) -> String {
     let mut bytes = vec![vec![true; width + 1]; height + 1];
 
     // Corrupt squares one at a time. After each corruption, check if the A* algorithm can find a
@@ -64,7 +64,7 @@ fn solve_2_with_grid(input: &str, width: usize, height: usize) -> Solution {
         bytes[y][x] = false;
 
         if a_star(&bytes).is_none() {
-            return Solution::String(line.to_string());
+            return line.to_string();
         }
     }
 
@@ -187,7 +187,7 @@ mod test {
                 6,
                 12
             ),
-            Solution::U8(22)
+            22
         );
     }
 
@@ -224,7 +224,7 @@ mod test {
                 6,
                 6,
             ),
-            Solution::String("6,1".to_string())
+            "6,1"
         );
     }
 }

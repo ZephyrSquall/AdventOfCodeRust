@@ -1,21 +1,21 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 10,
     title: "Elves Look, Elves Say",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     solve(input, 40)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> usize {
     solve(input, 50)
 }
 
-fn solve(input: &str, iterations: u8) -> Solution {
+fn solve(input: &str, iterations: u8) -> usize {
     let mut sequence = input
         .chars()
         .map(|c| c.to_digit(10).expect("Input should only have digits"))
@@ -25,7 +25,7 @@ fn solve(input: &str, iterations: u8) -> Solution {
         sequence = look_and_say(sequence);
     }
 
-    Solution::USize(sequence.len())
+    sequence.len()
 }
 
 fn look_and_say(sequence: Vec<u32>) -> Vec<u32> {
@@ -66,6 +66,6 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve("1", 5), Solution::U8(6));
+        assert_eq!(solve("1", 5), 6);
     }
 }

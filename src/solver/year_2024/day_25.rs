@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 25,
     title: "Code Chronicle",
-    part_solvers: &[solve_1],
+    part_solvers: &[&solve_1],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     // Get the width of each lock and key (it is assumed they're all equal)
     let line_length = input
         .lines()
@@ -63,7 +63,7 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(lock_key_pairs)
+    lock_key_pairs
 }
 
 #[cfg(test)]
@@ -115,7 +115,7 @@ mod test {
 #.#.#
 #####"
             ),
-            Solution::U8(3)
+            3
         );
     }
 }

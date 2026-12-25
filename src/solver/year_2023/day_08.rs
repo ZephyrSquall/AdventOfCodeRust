@@ -1,11 +1,11 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2023,
     day: 8,
     title: "Haunted Wasteland",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
 enum Direction {
@@ -74,7 +74,7 @@ fn get_directions_and_node_map(input: &str) -> (Vec<Direction>, FxHashMap<&str, 
     (directions, node_map)
 }
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let (directions, node_map) = get_directions_and_node_map(input);
 
     let mut step_count = 0;
@@ -91,10 +91,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(step_count)
+    step_count
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     // To the best of my knowledge, if using the information in the puzzle description alone, there
     // is no solution more efficient than brute force i.e. traversing all paths simultaneously until
     // every path simultaneously falls on a node ending with 'Z'. However, the number of steps
@@ -160,7 +160,7 @@ fn solve_2(input: &str) -> Solution {
         .reduce(lcm)
         .expect("Iterator should have at least one element");
 
-    Solution::U64(step_count)
+    step_count
 }
 
 #[cfg(test)]
@@ -182,7 +182,7 @@ EEE = (EEE, EEE)
 GGG = (GGG, GGG)
 ZZZ = (ZZZ, ZZZ)"
             ),
-            Solution::U8(2)
+            2
         );
     }
     #[test]
@@ -196,7 +196,7 @@ AAA = (BBB, BBB)
 BBB = (AAA, ZZZ)
 ZZZ = (ZZZ, ZZZ)"
             ),
-            Solution::U8(6)
+            6
         );
     }
 
@@ -216,7 +216,7 @@ LR
 22Z = (22B, 22B)
 XXX = (XXX, XXX)"
             ),
-            Solution::U8(6)
+            6
         );
     }
 }

@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 24,
     title: "Electromagnetic Moat",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u16 {
     // A recursive function to calculate the strongest bridge by recursively searching all possible
     // bridges.
     fn find_strongest_bridge(components: &Vec<Component>, port_to_match: u16) -> u16 {
@@ -61,10 +61,10 @@ fn solve_1(input: &str) -> Solution {
 
     let components = get_components(input);
 
-    Solution::U16(find_strongest_bridge(&components, 0))
+    find_strongest_bridge(&components, 0)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u16 {
     // A recursive function to calculate the longest bridge, then the strongest bridge, by
     // recursively searching all possible bridges.
     fn find_longest_strongest_bridge(components: &Vec<Component>, port_to_match: u16) -> (u8, u16) {
@@ -123,7 +123,7 @@ fn solve_2(input: &str) -> Solution {
     let components = get_components(input);
 
     let (_, max_strength) = find_longest_strongest_bridge(&components, 0);
-    Solution::U16(max_strength)
+    max_strength
 }
 
 #[derive(Clone, PartialEq)]
@@ -170,7 +170,7 @@ mod test {
 10/1
 9/10"
             ),
-            Solution::U8(31)
+            31
         );
     }
 
@@ -188,7 +188,7 @@ mod test {
 10/1
 9/10"
             ),
-            Solution::U8(19)
+            19
         );
     }
 }

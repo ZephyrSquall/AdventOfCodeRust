@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 7,
     title: "Bridge Repair",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u64 {
     // A recursive function that does a depth-first search of all possible ways the operators can be
     // allocated between operands and returns true if at least one way gives the correct result.
     fn is_equation_true(result: u64, operands: &[u64], running_total: u64, index: usize) -> bool {
@@ -56,10 +56,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U64(calibration_total)
+    calibration_total
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     // The only difference in part 2 is having concatenation as a third operator. Rust lacks a
     // built-in function for concatenating ints, so this must be provided myself.
     fn concatenate(a: u64, b: u64) -> u64 {
@@ -108,7 +108,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U64(calibration_total)
+    calibration_total
 }
 
 fn get_result_and_operands(line: &str) -> (u64, Vec<u64>) {
@@ -148,7 +148,7 @@ mod test {
 21037: 9 7 18 13
 292: 11 6 16 20"
             ),
-            Solution::U16(3749)
+            3749
         );
     }
 
@@ -167,7 +167,7 @@ mod test {
 21037: 9 7 18 13
 292: 11 6 16 20"
             ),
-            Solution::U16(11387)
+            11387
         );
     }
 }

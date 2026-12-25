@@ -1,21 +1,21 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2025,
     day: 3,
     title: "Lobby",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u64 {
     solve(input, 2)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     solve(input, 12)
 }
 
-fn solve(input: &str, batteries_to_select: usize) -> Solution {
+fn solve(input: &str, batteries_to_select: usize) -> u64 {
     let mut total_joltage = 0;
 
     for line in input.lines() {
@@ -64,7 +64,7 @@ fn solve(input: &str, batteries_to_select: usize) -> Solution {
         total_joltage += output_joltage;
     }
 
-    Solution::U64(total_joltage)
+    total_joltage
 }
 
 #[cfg(test)]
@@ -81,7 +81,7 @@ mod test {
 234234234234278
 818181911112111"
             ),
-            Solution::U16(357)
+            357
         );
     }
 
@@ -95,7 +95,7 @@ mod test {
 234234234234278
 818181911112111"
             ),
-            Solution::U64(3_121_910_778_619)
+            3_121_910_778_619
         );
     }
 }

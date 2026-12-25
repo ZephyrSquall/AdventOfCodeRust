@@ -1,11 +1,11 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use std::collections::BTreeMap;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2025,
     day: 8,
     title: "Playground",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
 struct Position {
@@ -44,11 +44,11 @@ fn get_positions(input: &str) -> Vec<Position> {
         .collect::<Vec<_>>()
 }
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     solve_1_with_pairs(input, 1000)
 }
 
-fn solve_1_with_pairs(input: &str, pairs: usize) -> Solution {
+fn solve_1_with_pairs(input: &str, pairs: usize) -> u32 {
     let positions = get_positions(input);
 
     // The Euclidian distance between two points is given by sqrt((x_1 - x_2)^2 + (y_1 - y_2)^2 +
@@ -125,7 +125,7 @@ fn solve_1_with_pairs(input: &str, pairs: usize) -> Solution {
     // front.
     circuit_sizes.sort_unstable_by(|a, b| b.cmp(a));
 
-    Solution::U32(circuit_sizes[0] * circuit_sizes[1] * circuit_sizes[2])
+    circuit_sizes[0] * circuit_sizes[1] * circuit_sizes[2]
 }
 
 struct Node {
@@ -189,7 +189,7 @@ impl UnionFind {
     }
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i64 {
     let positions = get_positions(input);
 
     // This time, we want all distance squares, as we can't know ahead of time how many pairs we
@@ -218,7 +218,7 @@ fn solve_2(input: &str) -> Solution {
     for edge in distance_squares.values() {
         let size = union_find.merge(edge.0, edge.1);
         if size as usize == full_size {
-            return Solution::I64(positions[edge.0].x * positions[edge.1].x);
+            return positions[edge.0].x * positions[edge.1].x;
         }
     }
 
@@ -258,7 +258,7 @@ mod test {
 425,690,689",
                 10
             ),
-            Solution::U8(40)
+            40
         );
     }
 
@@ -288,7 +288,7 @@ mod test {
 984,92,344
 425,690,689"
             ),
-            Solution::U16(25272)
+            25272
         );
     }
 }

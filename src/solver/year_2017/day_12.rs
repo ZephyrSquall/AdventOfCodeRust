@@ -1,20 +1,20 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 12,
     title: "Digital Plumber",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     let pipes = get_pipes(input);
 
-    Solution::USize(get_pipe_group(0, &pipes).len())
+    get_pipe_group(0, &pipes).len()
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u16 {
     let pipes = get_pipes(input);
 
     let mut groups: u16 = 0;
@@ -30,7 +30,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U16(groups)
+    groups
 }
 
 // Get hashmap of pipe IDs to all pipes its connected to.
@@ -98,7 +98,7 @@ mod test {
 5 <-> 6
 6 <-> 4, 5"
             ),
-            Solution::U8(6)
+            6
         );
     }
 
@@ -115,7 +115,7 @@ mod test {
 5 <-> 6
 6 <-> 4, 5"
             ),
-            Solution::U8(2)
+            2
         );
     }
 }

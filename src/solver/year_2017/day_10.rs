@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use std::fmt::Write;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 10,
     title: "Knot Hash",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u16 {
     let lengths = input
         .split(',')
         .map(|s| s.parse::<u8>().expect("Error parsing number"))
@@ -20,10 +20,11 @@ fn solve_1(input: &str) -> Solution {
     };
     knot_hash_round(&mut knot_hash, &lengths);
 
-    Solution::U16(u16::from(knot_hash.list[0]) * u16::from(knot_hash.list[1]))
+    u16::from(knot_hash.list[0]) * u16::from(knot_hash.list[1])
 }
 
-fn solve_2(input: &str) -> Solution {
+// Marked public so this solver can be reused for the Year 2017 Day 14 puzzle.
+pub fn solve_2(input: &str) -> String {
     let lengths = [input.as_bytes(), &[17, 31, 73, 47, 23]].concat();
     let mut result = KnotHashResult {
         list: (0..=255).collect(),
@@ -48,7 +49,7 @@ fn solve_2(input: &str) -> Solution {
         write!(acc, "{dh:0>2x}").expect("Writing to String can't fail");
         acc
     });
-    Solution::String(dense_hash)
+    dense_hash
 }
 
 struct KnotHashResult {
@@ -109,37 +110,25 @@ mod test {
         };
         knot_hash_round(&mut knot_hash, &lengths);
         assert_eq!(
-            Solution::U16(u16::from(knot_hash.list[0]) * u16::from(knot_hash.list[1])),
-            Solution::U8(12)
+            u16::from(knot_hash.list[0]) * u16::from(knot_hash.list[1]),
+            12
         );
     }
 
     #[test]
     fn example2_1() {
-        assert_eq!(
-            solve_2(""),
-            Solution::String("a2582a3a0e66e6e86e3812dcb672a272".to_string())
-        );
+        assert_eq!(solve_2(""), "a2582a3a0e66e6e86e3812dcb672a272");
     }
     #[test]
     fn example2_2() {
-        assert_eq!(
-            solve_2("AoC 2017"),
-            Solution::String("33efeb34ea91902bb2f59c9920caa6cd".to_string())
-        );
+        assert_eq!(solve_2("AoC 2017"), "33efeb34ea91902bb2f59c9920caa6cd");
     }
     #[test]
     fn example2_3() {
-        assert_eq!(
-            solve_2("1,2,3"),
-            Solution::String("3efbe78a8d82f29979031a4aa0b16a9d".to_string())
-        );
+        assert_eq!(solve_2("1,2,3"), "3efbe78a8d82f29979031a4aa0b16a9d");
     }
     #[test]
     fn example2_4() {
-        assert_eq!(
-            solve_2("1,2,4"),
-            Solution::String("63960835bcdc130f0b66d7ff4f6a5a8e".to_string())
-        );
+        assert_eq!(solve_2("1,2,4"), "63960835bcdc130f0b66d7ff4f6a5a8e");
     }
 }

@@ -1,14 +1,14 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use std::cmp::{max, min};
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 21,
     title: "RPG Simulator 20XX",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     // The following four functions recursively check all possible equipment purchases to find the
     // cheapest set of equipment that still allows the player to win.
     fn purchase_weapon(purchased_equipment: &mut Vec<&Equipment>, boss: &Fighter) -> u32 {
@@ -123,10 +123,10 @@ fn solve_1(input: &str) -> Solution {
     let mut purchased_equipment = Vec::with_capacity(4);
     let minimum_victory_cost = purchase_weapon(&mut purchased_equipment, &boss);
 
-    Solution::U32(minimum_victory_cost)
+    minimum_victory_cost
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     // The following four functions recursively check all possible equipment purchases to find the
     // most expensive set of equipment that still causes the player to lose (the cost starts at 8 as
     // this is the cost of buying only a Dagger and nothing else, the minimum amount the player can
@@ -241,7 +241,7 @@ fn solve_2(input: &str) -> Solution {
     let mut purchased_equipment = Vec::with_capacity(4);
     let maximum_loss_cost = purchase_weapon(&mut purchased_equipment, &boss);
 
-    Solution::U32(maximum_loss_cost)
+    maximum_loss_cost
 }
 
 struct Fighter {

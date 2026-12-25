@@ -1,11 +1,11 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use std::collections::BTreeSet;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2023,
     day: 4,
     title: "Scratchcards",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
 fn get_matches_on_card(card: &str) -> u32 {
@@ -38,7 +38,7 @@ fn get_matches_on_card(card: &str) -> u32 {
         .expect("Should be able to convert into u32 losslessly")
 }
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let mut total_points = 0;
     for line in input.lines() {
         let matches = get_matches_on_card(line);
@@ -50,10 +50,10 @@ fn solve_1(input: &str) -> Solution {
         total_points += points;
     }
 
-    Solution::U32(total_points)
+    total_points
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     // Index 0 tracks how many copies of Card 1 we have; index 1 tracks copies of Card 2; and so on.
     // Initialize it with every index having value 1, as we start with one copy of every card.
     let mut scratch_cards = vec![1; input.lines().count()];
@@ -68,7 +68,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(scratch_cards.into_iter().sum())
+    scratch_cards.into_iter().sum()
 }
 
 #[cfg(test)]
@@ -87,7 +87,7 @@ Card 4: 41 92 73 84 69 | 59 84 76 51 58  5 54 83
 Card 5: 87 83 26 28 32 | 88 30 70 12 93 22 82 36
 Card 6: 31 18 13 56 72 | 74 77 10 23 35 67 36 11"
             ),
-            Solution::U8(13)
+            13
         );
     }
 
@@ -103,7 +103,7 @@ Card 4: 41 92 73 84 69 | 59 84 76 51 58  5 54 83
 Card 5: 87 83 26 28 32 | 88 30 70 12 93 22 82 36
 Card 6: 31 18 13 56 72 | 74 77 10 23 35 67 36 11"
             ),
-            Solution::U8(30)
+            30
         );
     }
 }

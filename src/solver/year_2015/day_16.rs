@@ -1,34 +1,34 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 16,
     title: "Aunt Sue",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     let aunt_sues = get_aunt_sues(input);
 
     for (index, aunt_sue) in aunt_sues.iter().enumerate() {
         if is_real_aunt_sue(aunt_sue) {
             // It is assumed that exactly one Aunt Sue matches, so this function immediately returns
             // the first one that matches because there are no more matches to find.
-            return Solution::USize(index + 1);
+            return index + 1;
         }
     }
 
     panic!("No Aunt Sue matched");
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> usize {
     let aunt_sues = get_aunt_sues(input);
 
     for (index, aunt_sue) in aunt_sues.iter().enumerate() {
         if is_real_aunt_sue_with_ranges(aunt_sue) {
             // It is assumed that exactly one Aunt Sue matches, so this function immediately returns
             // the first one that matches because there are no more matches to find.
-            return Solution::USize(index + 1);
+            return index + 1;
         }
     }
 

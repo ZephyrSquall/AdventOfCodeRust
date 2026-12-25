@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use std::str::SplitWhitespace;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 23,
     title: "Coprocessor Conflagration",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let instructions = get_instructions(input);
     let mut program_state = ProgramState {
         program_counter: 0,
@@ -28,10 +28,10 @@ fn solve_1(input: &str) -> Solution {
         instruction.execute(&mut program_state);
     }
 
-    Solution::U32(program_state.mul_invocations)
+    program_state.mul_invocations
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     // This puzzle required making some extreme assumptions about the puzzle input. By stepping
     // through my puzzle input step-by-step and mapping out the logic, I determined that the initial
     // values in the b and c registers define an inclusive lower and upper bound for a range of
@@ -160,7 +160,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(composites)
+    composites
 }
 
 struct ProgramState {

@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 3,
     title: "Spiral Memory",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i32 {
     let input = input.parse::<u32>().expect("Error parsing number");
 
     // There are some observations that can be made about the storage pattern that avoid the need to
@@ -41,7 +41,7 @@ fn solve_1(input: &str) -> Solution {
         square_number += 1;
         manhattan_distance += if is_stepping_down { -1 } else { 1 };
         if square_number == input {
-            return Solution::I32(manhattan_distance);
+            return manhattan_distance;
         }
 
         // Test if at a corner of the loop.
@@ -56,7 +56,7 @@ fn solve_1(input: &str) -> Solution {
                 square_number += 1;
                 manhattan_distance += 1;
                 if square_number == input {
-                    return Solution::I32(manhattan_distance);
+                    return manhattan_distance;
                 }
             }
         // Test if at the middle of an edge of the loop.
@@ -66,7 +66,7 @@ fn solve_1(input: &str) -> Solution {
     }
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let input = input.parse::<u32>().expect("Error parsing number");
 
     // Unlike last time, storing the previous numbers seems necessary. However, there are still some
@@ -163,7 +163,7 @@ fn solve_2(input: &str) -> Solution {
         spiral.push(next_number);
 
         if spiral[spiral.len() - 1] > input {
-            return Solution::U32(spiral[spiral.len() - 1]);
+            return spiral[spiral.len() - 1];
         }
     }
 }
@@ -177,14 +177,14 @@ mod test {
     // a singe number, a property no other loop has. Hence my solver starts from square 2.
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("12"), Solution::U8(3));
+        assert_eq!(solve_1("12"), 3);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve_1("23"), Solution::U8(2));
+        assert_eq!(solve_1("23"), 2);
     }
     #[test]
     fn example1_3() {
-        assert_eq!(solve_1("1024"), Solution::U8(31));
+        assert_eq!(solve_1("1024"), 31);
     }
 }

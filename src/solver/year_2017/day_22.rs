@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use std::{collections::VecDeque, iter};
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 22,
     title: "Sporifica Virus",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u16 {
     // The following set of four functions extend the grid as needed so it represents an infinite
     // grid.
     fn extend_up(grid: &mut VecDeque<VecDeque<bool>>) {
@@ -93,10 +93,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U16(infections)
+    infections
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     #[derive(Clone, Copy, PartialEq)]
     enum Node {
         Clean,
@@ -220,7 +220,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(infections)
+    infections
 }
 
 enum Direction {
@@ -293,7 +293,7 @@ mod test {
 #..
 ..."
             ),
-            Solution::U16(5587)
+            5587
         );
     }
 
@@ -306,7 +306,7 @@ mod test {
 #..
 ..."
             ),
-            Solution::U32(2_511_944)
+            2_511_944
         );
     }
 }

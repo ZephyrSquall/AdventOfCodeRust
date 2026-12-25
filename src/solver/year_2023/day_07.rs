@@ -1,11 +1,11 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use std::cmp::Ordering;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2023,
     day: 7,
     title: "Camel Cards",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
 // The variants in this enum are specifically ordered from weakest to strongest so that deriving Ord
@@ -21,7 +21,7 @@ enum HandType {
     FiveOfAKind,
 }
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     #[derive(PartialEq, Eq, PartialOrd, Ord, Clone, Copy)]
     enum Card {
         // Assign each variant a specific index, so an array of 13 elements can be used to count
@@ -184,10 +184,10 @@ fn solve_1(input: &str) -> Solution {
         winnings += rank * hand.bid;
     }
 
-    Solution::U32(winnings)
+    winnings
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     // Because of the new ordering of the Joker and the new wildcard Jokers rule, both Card and Hand
     // need to be implemented again in subtly different ways for part 2. The only differences are
     // the ordering of variants in Card and the definition of Hand::hand_type.
@@ -417,7 +417,7 @@ fn solve_2(input: &str) -> Solution {
         winnings += rank * hand.bid;
     }
 
-    Solution::U32(winnings)
+    winnings
 }
 
 #[cfg(test)]
@@ -435,7 +435,7 @@ KK677 28
 KTJJT 220
 QQQJA 483"
             ),
-            Solution::U16(6440)
+            6440
         );
     }
 
@@ -450,7 +450,7 @@ KK677 28
 KTJJT 220
 QQQJA 483"
             ),
-            Solution::U16(5905)
+            5905
         );
     }
 }

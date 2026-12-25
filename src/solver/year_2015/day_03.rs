@@ -1,14 +1,14 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashSet;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 3,
     title: "Perfectly Spherical Houses in a Vacuum",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     // Hash sets only store unique values, so keeping track of houses visited in a hash set ensures
     // each house is counted once no matter how many times it's visited.
     let mut visited_positions = FxHashSet::default();
@@ -36,10 +36,10 @@ fn solve_1(input: &str) -> Solution {
         visited_positions.insert(position);
     }
 
-    Solution::USize(visited_positions.len())
+    visited_positions.len()
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> usize {
     let mut visited_positions = FxHashSet::default();
     visited_positions.insert(Point { x: 0, y: 0 });
     let mut santa_position = Point { x: 0, y: 0 };
@@ -76,7 +76,7 @@ fn solve_2(input: &str) -> Solution {
         is_robo_santa_move = !is_robo_santa_move;
     }
 
-    Solution::USize(visited_positions.len())
+    visited_positions.len()
 }
 
 #[derive(PartialEq, Eq, Hash, Clone, Copy)]
@@ -91,27 +91,27 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1(">"), Solution::U8(2));
+        assert_eq!(solve_1(">"), 2);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve_1("^>v<"), Solution::U8(4));
+        assert_eq!(solve_1("^>v<"), 4);
     }
     #[test]
     fn example1_3() {
-        assert_eq!(solve_1("^v^v^v^v^v"), Solution::U8(2));
+        assert_eq!(solve_1("^v^v^v^v^v"), 2);
     }
 
     #[test]
     fn example2_1() {
-        assert_eq!(solve_2("^v"), Solution::U8(3));
+        assert_eq!(solve_2("^v"), 3);
     }
     #[test]
     fn example2_2() {
-        assert_eq!(solve_2("^>v<"), Solution::U8(3));
+        assert_eq!(solve_2("^>v<"), 3);
     }
     #[test]
     fn example2_3() {
-        assert_eq!(solve_2("^v^v^v^v^v"), Solution::U8(11));
+        assert_eq!(solve_2("^v^v^v^v^v"), 11);
     }
 }

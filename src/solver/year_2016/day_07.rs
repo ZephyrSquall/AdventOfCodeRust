@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use std::collections::VecDeque;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2016,
     day: 7,
     title: "Internet Protocol Version 7",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u16 {
     let mut ip_supporting_tls_count = 0;
 
     for line in input.lines() {
@@ -53,10 +53,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U16(ip_supporting_tls_count)
+    ip_supporting_tls_count
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u16 {
     let mut ip_supporting_ssl_count = 0;
 
     for line in input.lines() {
@@ -109,7 +109,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U16(ip_supporting_ssl_count)
+    ip_supporting_ssl_count
 }
 
 struct Aba {
@@ -130,35 +130,35 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("abba[mnop]qrst"), Solution::U8(1));
+        assert_eq!(solve_1("abba[mnop]qrst"), 1);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve_1("abcd[bddb]xyyx"), Solution::U8(0));
+        assert_eq!(solve_1("abcd[bddb]xyyx"), 0);
     }
     #[test]
     fn example1_3() {
-        assert_eq!(solve_1("aaaa[qwer]tyui"), Solution::U8(0));
+        assert_eq!(solve_1("aaaa[qwer]tyui"), 0);
     }
     #[test]
     fn example1_4() {
-        assert_eq!(solve_1("ioxxoj[asdfgh]zxcvbn"), Solution::U8(1));
+        assert_eq!(solve_1("ioxxoj[asdfgh]zxcvbn"), 1);
     }
 
     #[test]
     fn example2_1() {
-        assert_eq!(solve_2("aba[bab]xyz"), Solution::U8(1));
+        assert_eq!(solve_2("aba[bab]xyz"), 1);
     }
     #[test]
     fn example2_2() {
-        assert_eq!(solve_2("xyx[xyx]xyx"), Solution::U8(0));
+        assert_eq!(solve_2("xyx[xyx]xyx"), 0);
     }
     #[test]
     fn example2_3() {
-        assert_eq!(solve_2("aaa[kek]eke"), Solution::U8(1));
+        assert_eq!(solve_2("aaa[kek]eke"), 1);
     }
     #[test]
     fn example2_4() {
-        assert_eq!(solve_2("zazbz[bzb]cdb"), Solution::U8(1));
+        assert_eq!(solve_2("zazbz[bzb]cdb"), 1);
     }
 }

@@ -1,14 +1,14 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 1,
     title: "Historian Hysteria",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let mut list_1 = Vec::new();
     let mut list_2 = Vec::new();
 
@@ -39,10 +39,10 @@ fn solve_1(input: &str) -> Solution {
         cumulative_difference += list_1_value.abs_diff(list_2_value);
     }
 
-    Solution::U32(cumulative_difference)
+    cumulative_difference
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let mut list_1 = Vec::new();
     let mut list_2_counts = FxHashMap::default();
 
@@ -76,7 +76,7 @@ fn solve_2(input: &str) -> Solution {
         similarity_score += list_2_counts.get(&list_1_value).unwrap_or(&0) * list_1_value;
     }
 
-    Solution::U32(similarity_score)
+    similarity_score
 }
 
 #[cfg(test)]
@@ -95,7 +95,7 @@ mod test {
 3   9
 3   3"
             ),
-            Solution::U8(11)
+            11
         );
     }
 
@@ -111,7 +111,7 @@ mod test {
 3   9
 3   3"
             ),
-            Solution::U8(31)
+            31
         );
     }
 }

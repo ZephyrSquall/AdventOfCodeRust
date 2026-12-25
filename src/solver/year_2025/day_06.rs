@@ -1,13 +1,13 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2025,
     day: 6,
     title: "Trash Compactor",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u64 {
     let iters = input
         .lines()
         .map(|line| line.split_whitespace())
@@ -23,10 +23,10 @@ fn solve_1(input: &str) -> Solution {
         grand_total += solve_math_problem(&math_problem);
     }
 
-    Solution::U64(grand_total)
+    grand_total
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     let iters = input
         .lines()
         // split("") with an empty string as the argument will produce an iterator over every
@@ -101,7 +101,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U64(grand_total)
+    grand_total
 }
 
 // A custom iterator that takes in a vector of &str iterators. This outer iterator iterates over
@@ -164,7 +164,7 @@ mod test {
   6 98  215 314
 *   +   *   +  "
             ),
-            Solution::U32(4_277_556)
+            4_277_556
         );
     }
 
@@ -178,7 +178,7 @@ mod test {
   6 98  215 314
 *   +   *   +  "
             ),
-            Solution::U32(3_263_827)
+            3_263_827
         );
     }
 }

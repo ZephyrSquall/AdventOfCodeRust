@@ -1,4 +1,4 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 use rustc_hash::{FxHashMap, FxHashSet};
 
@@ -6,10 +6,10 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 8,
     title: "Resonant Collinearity",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     // Given a vector of the positions of all antennas of one particular frequency, find the
     // position of all antinodes and insert them into the set of antinodes.
     fn find_antinodes_for_frequency(
@@ -53,10 +53,10 @@ fn solve_1(input: &str) -> Solution {
         find_antinodes_for_frequency(antennas_with_frequency, &mut antinodes, x_len, y_len);
     }
 
-    Solution::USize(antinodes.len())
+    antinodes.len()
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> usize {
     // The only difference in part two is updating find_antinodes_for_frequency to find every
     // resonant frequency.
     fn find_antinodes_for_frequency(
@@ -112,7 +112,7 @@ fn solve_2(input: &str) -> Solution {
         find_antinodes_for_frequency(antennas_with_frequency, &mut antinodes, x_len, y_len);
     }
 
-    Solution::USize(antinodes.len())
+    antinodes.len()
 }
 
 #[derive(PartialEq, Eq, Hash)]
@@ -184,7 +184,7 @@ mod test {
 ............
 ............"
             ),
-            Solution::U8(14)
+            14
         );
     }
 
@@ -206,7 +206,7 @@ mod test {
 ............
 ............"
             ),
-            Solution::U8(34)
+            34
         );
     }
 }

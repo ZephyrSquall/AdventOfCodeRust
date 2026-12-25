@@ -1,4 +1,4 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 use std::cmp::min;
 
@@ -6,10 +6,10 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 20,
     title: "Race Condition",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let (maze, start_position, end_position, x_len, y_len) =
         get_maze_and_start_and_end_and_lens(input);
     let shortest_path_steps = get_shortest_path_steps(&maze, &start_position, &end_position);
@@ -70,10 +70,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(cheats_saving_100_picoseconds)
+    cheats_saving_100_picoseconds
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let (maze, start_position, end_position, x_len, y_len) =
         get_maze_and_start_and_end_and_lens(input);
     let shortest_path_steps = get_shortest_path_steps(&maze, &start_position, &end_position);
@@ -147,7 +147,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(cheats_saving_100_picoseconds)
+    cheats_saving_100_picoseconds
 }
 
 #[derive(PartialEq, Eq, Hash, Clone)]

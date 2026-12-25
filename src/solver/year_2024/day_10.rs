@@ -1,14 +1,14 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashSet;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 10,
     title: "Hoof It",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     // A recursive function that keeps searching positions directly adjacent to the current position
     // to check if their height is one greater. When a height of 9 is found, the position is
     // inserted into a hash set of found positions at that height (hash sets ensure no duplicates)
@@ -85,10 +85,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::USize(score)
+    score
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     // A recursive function that keeps searching positions directly adjacent to the current position
     // to check if their height is one greater. When a height of 9 is found, the score is
     // incremented by 1.
@@ -154,7 +154,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(score)
+    score
 }
 
 #[derive(PartialEq, Eq, Hash)]
@@ -197,7 +197,7 @@ mod test {
 01329801
 10456732"
             ),
-            Solution::U8(36)
+            36
         );
     }
 
@@ -215,7 +215,7 @@ mod test {
 01329801
 10456732"
             ),
-            Solution::U8(81)
+            81
         );
     }
 }

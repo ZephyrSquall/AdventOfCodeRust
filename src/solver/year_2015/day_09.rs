@@ -1,26 +1,25 @@
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashSet;
-
-use crate::solver::{AdventOfCode, Solution};
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 9,
     title: "All in a Single Night",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let (nodes, edges) = get_graph(input);
     let visited_nodes = FxHashSet::default();
 
-    Solution::U32(find_shortest_path(&nodes, &edges, &visited_nodes, None))
+    find_shortest_path(&nodes, &edges, &visited_nodes, None)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let (nodes, edges) = get_graph(input);
     let visited_nodes = FxHashSet::default();
 
-    Solution::U32(find_longest_path(&nodes, &edges, &visited_nodes, None))
+    find_longest_path(&nodes, &edges, &visited_nodes, None)
 }
 
 struct Edge<'a, 'b> {
@@ -177,7 +176,7 @@ London to Dublin = 464
 London to Belfast = 518
 Dublin to Belfast = 141"
             ),
-            Solution::U16(605)
+            605
         );
     }
 
@@ -190,7 +189,7 @@ London to Dublin = 464
 London to Belfast = 518
 Dublin to Belfast = 141"
             ),
-            Solution::U16(982)
+            982
         );
     }
 }

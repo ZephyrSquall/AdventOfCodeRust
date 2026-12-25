@@ -1,21 +1,21 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 18,
     title: "Like a GIF For Your Yard",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     solve(input, 100, false)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     solve(input, 100, true)
 }
 
-fn solve(input: &str, steps: u32, are_corners_always_on: bool) -> Solution {
+fn solve(input: &str, steps: u32, are_corners_always_on: bool) -> u32 {
     let mut lights = get_lights(input);
 
     // If corner lights are always on, turn them on regardless of whether they were on or off in the
@@ -42,7 +42,7 @@ fn solve(input: &str, steps: u32, are_corners_always_on: bool) -> Solution {
         }
     }
 
-    Solution::U32(count)
+    count
 }
 
 fn get_lights(input: &str) -> Vec<Vec<bool>> {
@@ -152,7 +152,7 @@ mod test {
                 4,
                 false
             ),
-            Solution::U8(4)
+            4
         );
     }
 
@@ -170,7 +170,7 @@ mod test {
                 5,
                 true
             ),
-            Solution::U8(17)
+            17
         );
     }
 }

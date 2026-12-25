@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use std::collections::VecDeque;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2023,
     day: 1,
     title: "Trebuchet?!",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let mut calibration_value_sum = 0;
     for line in input.lines() {
         let first_digit = line
@@ -27,10 +27,10 @@ fn solve_1(input: &str) -> Solution {
         let calibration_value = concatenate(first_digit, last_digit);
         calibration_value_sum += calibration_value;
     }
-    Solution::U32(calibration_value_sum)
+    calibration_value_sum
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     fn char_history_to_digit(char_history: &VecDeque<char>) -> Option<u32> {
         if char_history.len() >= 3 {
             if char_history
@@ -133,7 +133,7 @@ fn solve_2(input: &str) -> Solution {
         );
         calibration_value_sum += calibration_value;
     }
-    Solution::U32(calibration_value_sum)
+    calibration_value_sum
 }
 
 fn concatenate(a: u32, b: u32) -> u32 {
@@ -154,7 +154,7 @@ pqr3stu8vwx
 a1b2c3d4e5f
 treb7uchet"
             ),
-            Solution::U8(142)
+            142
         );
     }
 
@@ -171,7 +171,7 @@ xtwone3four
 zoneight234
 7pqrstsixteen"
             ),
-            Solution::U16(281)
+            281
         );
     }
 }

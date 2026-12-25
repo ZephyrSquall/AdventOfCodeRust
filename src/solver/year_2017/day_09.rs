@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 9,
     title: "Stream Processing",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let mut score: u32 = 0;
     let mut level: u32 = 0;
     let mut is_inside_garbage = false;
@@ -43,10 +43,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(score)
+    score
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let mut garbage_count: u32 = 0;
     let mut is_inside_garbage = false;
 
@@ -71,7 +71,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(garbage_count)
+    garbage_count
 }
 
 #[cfg(test)]
@@ -80,63 +80,63 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("{}"), Solution::U8(1));
+        assert_eq!(solve_1("{}"), 1);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve_1("{{{}}}"), Solution::U8(6));
+        assert_eq!(solve_1("{{{}}}"), 6);
     }
     #[test]
     fn example1_3() {
-        assert_eq!(solve_1("{{},{}}"), Solution::U8(5));
+        assert_eq!(solve_1("{{},{}}"), 5);
     }
     #[test]
     fn example1_4() {
-        assert_eq!(solve_1("{{{},{},{{}}}}"), Solution::U8(16));
+        assert_eq!(solve_1("{{{},{},{{}}}}"), 16);
     }
     #[test]
     fn example1_5() {
-        assert_eq!(solve_1("{<a>,<a>,<a>,<a>}"), Solution::U8(1));
+        assert_eq!(solve_1("{<a>,<a>,<a>,<a>}"), 1);
     }
     #[test]
     fn example1_6() {
-        assert_eq!(solve_1("{{<ab>},{<ab>},{<ab>},{<ab>}}"), Solution::U8(9));
+        assert_eq!(solve_1("{{<ab>},{<ab>},{<ab>},{<ab>}}"), 9);
     }
     #[test]
     fn example1_7() {
-        assert_eq!(solve_1("{{<!!>},{<!!>},{<!!>},{<!!>}}"), Solution::U8(9));
+        assert_eq!(solve_1("{{<!!>},{<!!>},{<!!>},{<!!>}}"), 9);
     }
     #[test]
     fn example1_8() {
-        assert_eq!(solve_1("{{<a!>},{<a!>},{<a!>},{<ab>}}"), Solution::U8(3));
+        assert_eq!(solve_1("{{<a!>},{<a!>},{<a!>},{<ab>}}"), 3);
     }
 
     #[test]
     fn example2_1() {
-        assert_eq!(solve_2("<>"), Solution::U8(0));
+        assert_eq!(solve_2("<>"), 0);
     }
     #[test]
     fn example2_2() {
-        assert_eq!(solve_2("<random characters>"), Solution::U8(17));
+        assert_eq!(solve_2("<random characters>"), 17);
     }
     #[test]
     fn example2_3() {
-        assert_eq!(solve_2("<<<<>"), Solution::U8(3));
+        assert_eq!(solve_2("<<<<>"), 3);
     }
     #[test]
     fn example2_4() {
-        assert_eq!(solve_2("<{!>}>"), Solution::U8(2));
+        assert_eq!(solve_2("<{!>}>"), 2);
     }
     #[test]
     fn example2_5() {
-        assert_eq!(solve_2("<!!>"), Solution::U8(0));
+        assert_eq!(solve_2("<!!>"), 0);
     }
     #[test]
     fn example2_6() {
-        assert_eq!(solve_2("<!!!>>"), Solution::U8(0));
+        assert_eq!(solve_2("<!!!>>"), 0);
     }
     #[test]
     fn example2_7() {
-        assert_eq!(solve_2("<{o\"i!a,<{i<a>"), Solution::U8(10));
+        assert_eq!(solve_2("<{o\"i!a,<{i<a>"), 10);
     }
 }

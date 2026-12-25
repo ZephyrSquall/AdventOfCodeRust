@@ -1,11 +1,11 @@
-use puzzle_results_table::solver::{Result, Solution, Solver};
-use std::{fs, time::Instant};
+use puzzle_results_table::solver::{ExecutionResult, Solver, SolverFn};
+use std::fs;
 
 pub struct AdventOfCode {
     pub year: u16,
     pub day: u8,
     pub title: &'static str,
-    pub part_solvers: &'static [fn(input: &str) -> Solution],
+    pub part_solvers: &'static [SolverFn<str>],
 }
 
 impl Solver for AdventOfCode {
@@ -26,16 +26,10 @@ impl Solver for AdventOfCode {
         }
     }
 
-    fn execute(&self, row: usize) -> Result {
+    fn execute(&self, row: usize) -> ExecutionResult {
         let file_path = format!("puzzle_inputs/{}/{:02}.txt", self.year, self.day);
         let input = fs::read_to_string(&file_path).expect("Error reading file");
-        let part_solver = self.part_solvers[row];
-
-        let start = Instant::now();
-        let solution = part_solver(&input);
-        let duration = start.elapsed();
-
-        Result { solution, duration }
+        self.part_solvers[row].run_timed(&input)
     }
 }
 

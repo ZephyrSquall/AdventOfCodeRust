@@ -1,13 +1,13 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 7,
     title: "Recursive Circus",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> &str {
     let mut programs = Vec::new();
     let mut above_programs = Vec::new();
 
@@ -31,7 +31,7 @@ fn solve_1(input: &str) -> Solution {
     // only program that is in programs but not above_programs.
     for program in programs {
         if !above_programs.contains(&program) {
-            return Solution::String(program.to_string());
+            return program;
         }
     }
 
@@ -40,7 +40,7 @@ fn solve_1(input: &str) -> Solution {
     panic!("No bottom program found");
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> usize {
     struct Disc {
         weight: usize,            // Weight of just this disc.
         cumulative_weight: usize, // Weight of this disc plus the weights of all sub-towers on it.
@@ -201,7 +201,7 @@ fn solve_2(input: &str) -> Solution {
 
     let correct_weight = fix_wrong_weight(correct_cumulative_weight, bottom_disc);
 
-    Solution::USize(correct_weight)
+    correct_weight
 }
 
 #[cfg(test)]
@@ -227,7 +227,7 @@ ugml (68) -> gyxo, ebii, jptl
 gyxo (61)
 cntj (57)"
             ),
-            Solution::String("tknk".to_string())
+            "tknk"
         );
     }
 
@@ -250,7 +250,7 @@ ugml (68) -> gyxo, ebii, jptl
 gyxo (61)
 cntj (57)"
             ),
-            Solution::U8(60)
+            60
         );
     }
 }

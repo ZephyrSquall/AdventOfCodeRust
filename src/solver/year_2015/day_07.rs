@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 7,
     title: "Some Assembly Required",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u16 {
     let mut wires = FxHashMap::default();
     let mut gates = get_gates(input);
 
@@ -20,10 +20,10 @@ fn solve_1(input: &str) -> Solution {
         gates.retain(|gate| !gate.execute(&mut wires));
     }
 
-    Solution::U16(*wires.get("a").expect("Should have a value for wire \"a\""))
+    *wires.get("a").expect("Should have a value for wire \"a\"")
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u16 {
     let mut wires = FxHashMap::default();
     let mut gates = get_gates(input);
 
@@ -36,9 +36,7 @@ fn solve_2(input: &str) -> Solution {
         }
     });
     // Get the solution from part 1.
-    let Solution::U16(wire_b_override) = solve_1(input) else {
-        panic!("Part 1 should return a u16")
-    };
+    let wire_b_override = solve_1(input);
     // Add a new gate that assigns the solution from part 1 to wire "b".
     gates.push(Gate::Assign(ValueOrIdentifier::Value(wire_b_override), "b"));
 
@@ -46,7 +44,7 @@ fn solve_2(input: &str) -> Solution {
         gates.retain(|gate| !gate.execute(&mut wires));
     }
 
-    Solution::U16(*wires.get("a").expect("Should have a value for wire \"a\""))
+    *wires.get("a").expect("Should have a value for wire \"a\"")
 }
 
 // Represents an argument to a gate that can either be a literal value or an identifier for a wire.
@@ -230,7 +228,7 @@ y RSHIFT 2 -> g
 NOT x -> h
 NOT y -> a"
             ),
-            Solution::U16(65079)
+            65079
         );
     }
 }

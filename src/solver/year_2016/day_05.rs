@@ -1,13 +1,13 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2016,
     day: 5,
     title: "How About a Nice Game of Chess?",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> String {
     let mut index = 0;
     let mut password = Vec::with_capacity(8);
     loop {
@@ -34,10 +34,10 @@ fn solve_1(input: &str) -> Solution {
         index += 1;
     }
 
-    Solution::String(password.iter().collect::<String>())
+    password.iter().collect()
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> String {
     let mut index = 0;
     let mut password = [None; 8];
     loop {
@@ -71,14 +71,10 @@ fn solve_2(input: &str) -> Solution {
         index += 1;
     }
 
-    Solution::String(
-        password
-            .iter()
-            .map(|character_option| {
-                character_option.expect("All password positions should be filled")
-            })
-            .collect::<String>(),
-    )
+    password
+        .iter()
+        .map(|character_option| character_option.expect("All password positions should be filled"))
+        .collect()
 }
 
 #[cfg(test)]
@@ -88,12 +84,12 @@ mod test {
     #[ignore = "Finding the correct hashes takes about a minute in debug mode"]
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("abc"), Solution::String("18f47a30".to_string()));
+        assert_eq!(solve_1("abc"), "18f47a30");
     }
 
     #[ignore = "Finding the correct hashes takes about a minute in debug mode"]
     #[test]
     fn example2_1() {
-        assert_eq!(solve_2("abc"), Solution::String("05ace8e3".to_string()));
+        assert_eq!(solve_2("abc"), "05ace8e3");
     }
 }

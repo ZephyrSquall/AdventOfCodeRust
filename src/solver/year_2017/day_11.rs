@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 11,
     title: "Hex Ed",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i32 {
     // Every space on the hex grid can be reached using only moves along the north-south axis and
     // the northeast-southwest axis (a southeast move is a northeast and south move together, and a
     // northwest move is a southwest and north move together). Let the northeast-southwest axis be
@@ -20,10 +20,10 @@ fn solve_1(input: &str) -> Solution {
         step(direction, &mut hex_x, &mut hex_y);
     }
 
-    Solution::I32(get_distance(hex_x, hex_y))
+    get_distance(hex_x, hex_y)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i32 {
     let mut hex_x: i32 = 0;
     let mut hex_y: i32 = 0;
     let mut furthest_distance = 0;
@@ -37,7 +37,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::I32(furthest_distance)
+    furthest_distance
 }
 
 fn step(direction: &str, hex_x: &mut i32, hex_y: &mut i32) {
@@ -98,18 +98,18 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("ne,ne,ne"), Solution::U8(3));
+        assert_eq!(solve_1("ne,ne,ne"), 3);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve_1("ne,ne,sw,sw"), Solution::U8(0));
+        assert_eq!(solve_1("ne,ne,sw,sw"), 0);
     }
     #[test]
     fn example1_3() {
-        assert_eq!(solve_1("ne,ne,s,s"), Solution::U8(2));
+        assert_eq!(solve_1("ne,ne,s,s"), 2);
     }
     #[test]
     fn example1_4() {
-        assert_eq!(solve_1("se,sw,se,sw,sw"), Solution::U8(3));
+        assert_eq!(solve_1("se,sw,se,sw,sw"), 3);
     }
 }

@@ -1,4 +1,4 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use std::cmp::min;
 
 // Temporarily allow dead code, as this solver had to be disabled for now to prevent stack overflows
@@ -9,10 +9,10 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 16,
     title: "Reindeer Maze",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     #[derive(Clone)]
     enum Direction {
         North,
@@ -246,10 +246,10 @@ fn solve_1(input: &str) -> Solution {
             find_minimum_score(&starting_reindeer, &mut maze),
         );
     }
-    Solution::U32(minimum_score)
+    minimum_score
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     #[derive(Clone)]
     enum Direction {
         North,
@@ -479,7 +479,7 @@ fn solve_2(input: &str) -> Solution {
             }
         }
     }
-    Solution::U32(tiles_with_correct_at_end_score)
+    tiles_with_correct_at_end_score
 }
 
 #[cfg(test)]
@@ -507,7 +507,7 @@ mod test {
 #S..#.....#...#
 ###############"
             ),
-            Solution::U16(7036)
+            7036
         );
     }
     #[test]
@@ -533,7 +533,7 @@ mod test {
 #S#.............#
 #################"
             ),
-            Solution::U16(11048)
+            11048
         );
     }
 
@@ -558,7 +558,7 @@ mod test {
 #S..#.....#...#
 ###############"
             ),
-            Solution::U8(45)
+            45
         );
     }
     #[test]
@@ -584,7 +584,7 @@ mod test {
 #S#.............#
 #################"
             ),
-            Solution::U8(64)
+            64
         );
     }
 }

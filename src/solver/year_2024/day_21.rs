@@ -1,4 +1,4 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 use std::cmp::min;
 
@@ -6,18 +6,18 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 21,
     title: "Keypad Conundrum",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i64 {
     solve(input, 2)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i64 {
     solve(input, 25)
 }
 
-fn solve(input: &str, depth: u8) -> Solution {
+fn solve(input: &str, depth: u8) -> i64 {
     struct Position {
         x: i64,
         y: i64,
@@ -408,7 +408,7 @@ fn solve(input: &str, depth: u8) -> Solution {
         complexity_sum += minimum_total_movement_cost * numeric_part;
     }
 
-    Solution::I64(complexity_sum)
+    complexity_sum
 }
 
 #[cfg(test)]
@@ -417,22 +417,22 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("029A"), Solution::U16(68 * 29));
+        assert_eq!(solve_1("029A"), 68 * 29);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve_1("980A"), Solution::U16(60 * 980));
+        assert_eq!(solve_1("980A"), 60 * 980);
     }
     #[test]
     fn example1_3() {
-        assert_eq!(solve_1("179A"), Solution::U16(68 * 179));
+        assert_eq!(solve_1("179A"), 68 * 179);
     }
     #[test]
     fn example1_4() {
-        assert_eq!(solve_1("456A"), Solution::U16(64 * 456));
+        assert_eq!(solve_1("456A"), 64 * 456);
     }
     #[test]
     fn example1_5() {
-        assert_eq!(solve_1("379A"), Solution::U16(64 * 379));
+        assert_eq!(solve_1("379A"), 64 * 379);
     }
 }

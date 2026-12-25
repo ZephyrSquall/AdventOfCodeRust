@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 6,
     title: "Guard Gallivant",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let (map_obstructions, mut map_visited, mut guard_position) = get_map(input);
     let mut direction = Direction::Up;
     let x_len = map_obstructions[0].len();
@@ -34,10 +34,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(visited_squares)
+    visited_squares
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     // Checks if placing an obstruction on the square after the current square would cause the guard
     // to go into a loop.
     fn would_new_obstruction_create_loop(
@@ -131,7 +131,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(new_obstruction_positions)
+    new_obstruction_positions
 }
 
 #[derive(Clone)]
@@ -271,7 +271,7 @@ mod test {
 #.........
 ......#..."
             ),
-            Solution::U8(41)
+            41
         );
     }
 
@@ -291,7 +291,7 @@ mod test {
 #.........
 ......#..."
             ),
-            Solution::U8(6)
+            6
         );
     }
 }

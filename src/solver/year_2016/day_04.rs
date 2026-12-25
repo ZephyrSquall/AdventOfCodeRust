@@ -1,14 +1,14 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2016,
     day: 4,
     title: "Security Through Obscurity",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let mut sector_id_sum = 0;
 
     for line in input.lines() {
@@ -81,11 +81,11 @@ fn solve_1(input: &str) -> Solution {
             sector_id_sum += sector_id;
         }
     }
-    Solution::U32(sector_id_sum)
+    sector_id_sum
 }
 
 // Assume that the room we're looking for is the only room that contains the words "north-pole".
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     for line in input.lines() {
         let mut message = Vec::new();
         let mut letter_counts = FxHashMap::default();
@@ -174,7 +174,7 @@ fn solve_2(input: &str) -> Solution {
 
             let message = message.into_iter().collect::<String>();
             if message.contains("north") && message.contains("pole") {
-                return Solution::U32(sector_id);
+                return sector_id;
             }
         }
     }
@@ -195,7 +195,7 @@ a-b-c-d-e-f-g-h-987[abcde]
 not-a-real-room-404[oarel]
 totally-real-room-200[decoy]"
             ),
-            Solution::U16(1514)
+            1514
         );
     }
 }

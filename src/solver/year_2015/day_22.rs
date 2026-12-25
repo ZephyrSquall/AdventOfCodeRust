@@ -1,4 +1,4 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use std::cmp::{max, min};
 use std::collections::VecDeque;
 use std::mem::discriminant;
@@ -7,18 +7,18 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 22,
     title: "Wizard Simulator 20XX",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i32 {
     solve(input, false)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i32 {
     solve(input, true)
 }
 
-fn solve(input: &str, is_hard_mode: bool) -> Solution {
+fn solve(input: &str, is_hard_mode: bool) -> i32 {
     // Since the player has to spend mana every turn, the fight which spends the minimum amount of
     // mana and still wins is overwhelmingly likely to occur in a low number of turns. The player
     // also has the means to stall out the fight for an extremely high number of turns by raising
@@ -187,7 +187,7 @@ fn solve(input: &str, is_hard_mode: bool) -> Solution {
         );
     }
 
-    Solution::I32(minimum_victory_mana_spent)
+    minimum_victory_mana_spent
 }
 
 #[derive(Clone)]

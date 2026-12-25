@@ -1,18 +1,18 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashSet;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 14,
     title: "Restroom Redoubt",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     solve_1_for_width_and_height(input, 101, 103)
 }
 
-fn solve_1_for_width_and_height(input: &str, width: i32, height: i32) -> Solution {
+fn solve_1_for_width_and_height(input: &str, width: i32, height: i32) -> u32 {
     let mut robots = get_robots(input);
 
     // Simulate the robots for 100 seconds.
@@ -45,13 +45,13 @@ fn solve_1_for_width_and_height(input: &str, width: i32, height: i32) -> Solutio
     }
 
     // Calculate and return the safety factor.
-    Solution::U32(top_right_robots * bottom_right_robots * bottom_left_robots * top_left_robots)
+    top_right_robots * bottom_right_robots * bottom_left_robots * top_left_robots
 }
 
 // "x" and "y" versions of variables are used often throughout this solver, and changing the names
 // by more than this single letter will cause more confusion.
 #[allow(clippy::similar_names)]
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     // As nothing is known about the target image except that it resembles a Christmas tree, making
     // an automated search for any specific patterns is impossible. Additionally, I have manually
     // looked at the first 2000 patterns and found nothing resembling a Christmas tree, so manually
@@ -154,7 +154,7 @@ fn solve_2(input: &str) -> Solution {
         // If the total diff is above the threshold, the Christmas tree pattern was found, so return
         // the seconds (iterations) that has occurred so far.
         if total_diff > TOLERATED_DIFF {
-            return Solution::U32(seconds);
+            return seconds;
         }
 
         // The total_diff was too low, so this isn't the Christmas tree pattern. Move onto the next
@@ -305,7 +305,7 @@ p=9,5 v=-3,-3",
                 11,
                 7
             ),
-            Solution::U8(12)
+            12
         );
     }
 }

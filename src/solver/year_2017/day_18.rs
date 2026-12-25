@@ -1,4 +1,4 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 use std::{cell::RefCell, collections::VecDeque, rc::Rc, str::SplitWhitespace};
 
@@ -6,10 +6,10 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 18,
     title: "Duet",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i64 {
     let instructions = get_instructions(input);
     let mut program_state = ProgramState {
         program_counter: 0,
@@ -29,13 +29,13 @@ fn solve_1(input: &str) -> Solution {
     }
 
     if let Some(last_frequency) = program_state.last_frequency {
-        Solution::I64(last_frequency)
+        last_frequency
     } else {
         panic!("No frequency was ever sounded")
     }
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     let instructions = get_instructions(input);
 
     // Both programs need to be able to access each others' message queues so that when they have a
@@ -77,7 +77,7 @@ fn solve_2(input: &str) -> Solution {
         instructions[program_state_1.program_counter].execute_set_2(&mut program_state_1);
     }
 
-    Solution::U64(program_state_1.sent_messages)
+    program_state_1.sent_messages
 }
 
 // Representation of data necessary to run the program.
@@ -354,7 +354,7 @@ jgz a -1
 set a 1
 jgz a -2"
             ),
-            Solution::U8(4)
+            4
         );
     }
 
@@ -372,7 +372,7 @@ rcv c
 rcv d
 "
             ),
-            Solution::U8(3)
+            3
         );
     }
 }

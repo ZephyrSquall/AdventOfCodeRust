@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 20,
     title: "Infinite Elves and Infinite Houses",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     let target = input.parse::<usize>().expect("Input should be a number");
 
     // A house will always be visited by the elf whose number matches that house, and that elf will
@@ -42,13 +42,13 @@ fn solve_1(input: &str) -> Solution {
     // that got the target number of presents.
     for (house_number, presents) in num_presents_at_house.iter().enumerate() {
         if *presents >= target {
-            return Solution::USize(house_number);
+            return house_number;
         }
     }
     panic!("Should have found a house with at least as many presents as the target number")
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> usize {
     let target = input.parse::<usize>().expect("Input should be a number");
 
     let house_limit = target / 11;
@@ -68,7 +68,7 @@ fn solve_2(input: &str) -> Solution {
 
     for (house_number, presents) in num_presents_at_house.iter().enumerate() {
         if *presents >= target {
-            return Solution::USize(house_number);
+            return house_number;
         }
     }
     panic!("Should have found a house with at least as many presents as the target number")

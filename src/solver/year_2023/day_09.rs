@@ -1,10 +1,10 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2023,
     day: 9,
     title: "Mirage Maintenance",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
 fn predict_next(values: &[i32]) -> i32 {
@@ -24,7 +24,7 @@ fn predict_next(values: &[i32]) -> i32 {
         + next_difference
 }
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i32 {
     let extrapolated_value_sum = input.lines().fold(0, |acc, e| {
         let values = e
             .split(' ')
@@ -38,10 +38,10 @@ fn solve_1(input: &str) -> Solution {
         acc + predict_next(&values)
     });
 
-    Solution::I32(extrapolated_value_sum)
+    extrapolated_value_sum
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i32 {
     let extrapolated_value_sum = input.lines().fold(0, |acc, e| {
         let values = e
             .split(' ')
@@ -56,7 +56,7 @@ fn solve_2(input: &str) -> Solution {
         acc + predict_next(&values)
     });
 
-    Solution::I32(extrapolated_value_sum)
+    extrapolated_value_sum
 }
 
 #[cfg(test)]
@@ -72,7 +72,7 @@ mod test {
 1 3 6 10 15 21
 10 13 16 21 30 45"
             ),
-            Solution::U8(114)
+            114
         );
     }
 
@@ -85,7 +85,7 @@ mod test {
 1 3 6 10 15 21
 10 13 16 21 30 45"
             ),
-            Solution::U8(2)
+            2
         );
     }
 }

@@ -1,4 +1,4 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 use rustc_hash::FxHashMap;
 
@@ -6,10 +6,10 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2026,
     day: 1,
     title: "Dusty Shed",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let number_occurrences = get_number_occurrences(input);
 
     let most_common_ids_product = number_occurrences
@@ -19,10 +19,10 @@ fn solve_1(input: &str) -> Solution {
         .reduce(|acc, e| acc * e)
         .expect("number_occurrences should have at least one entry");
 
-    Solution::U32(most_common_ids_product)
+    most_common_ids_product
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let number_occurrences = get_number_occurrences(input);
 
     let least_common_ids_product = number_occurrences
@@ -32,7 +32,7 @@ fn solve_2(input: &str) -> Solution {
         .reduce(|acc, e| acc * e)
         .expect("number_occurrences should have at least one entry");
 
-    Solution::U32(least_common_ids_product)
+    least_common_ids_product
 }
 
 fn get_number_occurrences(input: &str) -> FxHashMap<u32, i32> {
@@ -81,7 +81,7 @@ mod test {
 43
 76"
             ),
-            Solution::U32(186_276)
+            186_276
         );
     }
 
@@ -112,7 +112,7 @@ mod test {
 43
 76"
             ),
-            Solution::U32(193_050)
+            193_050
         );
     }
 }

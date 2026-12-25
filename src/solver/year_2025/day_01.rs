@@ -1,13 +1,13 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2025,
     day: 1,
     title: "Secret Entrance",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let mut dial_position = 50;
     let mut zeroes = 0;
 
@@ -32,10 +32,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(zeroes)
+    zeroes
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i32 {
     let mut dial_position = 50;
     let mut zeroes = 0;
     let mut previously_moved_right = None;
@@ -91,7 +91,7 @@ fn solve_2(input: &str) -> Solution {
         dial_position = dial_position.rem_euclid(100);
     }
 
-    Solution::I32(zeroes)
+    zeroes
 }
 
 #[cfg(test)]
@@ -114,7 +114,7 @@ L99
 R14
 L82"
             ),
-            Solution::U8(3)
+            3
         );
     }
 
@@ -134,7 +134,7 @@ L99
 R14
 L82"
             ),
-            Solution::U8(6)
+            6
         );
     }
 }

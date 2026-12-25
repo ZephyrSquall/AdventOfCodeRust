@@ -1,21 +1,21 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 14,
     title: "Reindeer Olympics",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     solve(input, 2503, false)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     solve(input, 2503, true)
 }
 
-fn solve(input: &str, race_time: u32, is_using_points: bool) -> Solution {
+fn solve(input: &str, race_time: u32, is_using_points: bool) -> u32 {
     let mut reindeers = get_reindeers(input);
     race(&mut reindeers, race_time);
 
@@ -30,7 +30,7 @@ fn solve(input: &str, race_time: u32, is_using_points: bool) -> Solution {
         })
         .max()
         .expect("Reindeers shouldn't be empty");
-    Solution::U32(winning_distance)
+    winning_distance
 }
 
 // We don't care who the winning reindeer is, only the winner's distance/points, so reindeer names
@@ -156,7 +156,7 @@ Dancer can fly 16 km/s for 11 seconds, but then must rest for 162 seconds.",
                 1000,
                 false
             ),
-            Solution::U16(1120)
+            1120
         );
     }
 
@@ -170,7 +170,7 @@ Dancer can fly 16 km/s for 11 seconds, but then must rest for 162 seconds.",
                 1000,
                 true
             ),
-            Solution::U16(689)
+            689
         );
     }
 }

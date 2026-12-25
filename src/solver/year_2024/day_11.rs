@@ -1,22 +1,22 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 11,
     title: "Plutonian Pebbles",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u64 {
     solve(input, 25)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     solve(input, 75)
 }
 
-fn solve(input: &str, iterations: usize) -> Solution {
+fn solve(input: &str, iterations: usize) -> u64 {
     // Get the number of digits in a number
     fn num_digits(a: u64) -> u32 {
         a.ilog10() + 1
@@ -130,7 +130,7 @@ fn solve(input: &str, iterations: usize) -> Solution {
     for stone_value in stone_values {
         stone_num += get_stone_splits(stone_value, iterations, &mut stone_num_cache);
     }
-    Solution::U64(stone_num)
+    stone_num
 }
 
 #[cfg(test)]
@@ -139,14 +139,14 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve("0 1 10 99 999", 1), Solution::U8(7));
+        assert_eq!(solve("0 1 10 99 999", 1), 7);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve("125 17", 6), Solution::U8(22));
+        assert_eq!(solve("125 17", 6), 22);
     }
     #[test]
     fn example1_3() {
-        assert_eq!(solve("125 17", 25), Solution::U16(55312));
+        assert_eq!(solve("125 17", 25), 55312);
     }
 }

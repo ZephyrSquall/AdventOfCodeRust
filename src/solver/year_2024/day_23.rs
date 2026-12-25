@@ -1,4 +1,4 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::{
@@ -10,10 +10,10 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 23,
     title: "LAN Party",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let mut direct_connections: Vec<DirectConnection> = Vec::new();
     let mut triangles_containing_computers_starting_with_t = 0;
 
@@ -70,10 +70,10 @@ fn solve_1(input: &str) -> Solution {
         });
     }
 
-    Solution::U32(triangles_containing_computers_starting_with_t)
+    triangles_containing_computers_starting_with_t
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> String {
     // Every computer has a key in this map, and the value is a vector of all other computers
     // directly connected to that computer.
     let mut direct_connections_from_computer = FxHashMap::default();
@@ -176,7 +176,7 @@ fn solve_2(input: &str) -> Solution {
         .into_iter()
         .join(",");
 
-    Solution::String(password)
+    password
 }
 
 #[derive(PartialEq, Eq, Hash, Clone, PartialOrd, Ord)]
@@ -276,7 +276,7 @@ wh-qp
 tb-vc
 td-yn"
             ),
-            Solution::U8(7)
+            7
         );
     }
 
@@ -318,7 +318,7 @@ wh-qp
 tb-vc
 td-yn"
             ),
-            Solution::String("co,de,ka,ta".to_string())
+            "co,de,ka,ta"
         );
     }
 }

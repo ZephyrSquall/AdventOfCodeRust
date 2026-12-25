@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 5,
     title: "Doesn't He Have Intern-Elves For This?",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let mut nice_strings = 0;
 
     for line in input.lines() {
@@ -48,10 +48,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(nice_strings)
+    nice_strings
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let mut nice_strings = 0;
 
     for line in input.lines() {
@@ -91,7 +91,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(nice_strings)
+    nice_strings
 }
 
 #[cfg(test)]
@@ -100,39 +100,39 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("ugknbfddgicrmopn"), Solution::U8(1));
+        assert_eq!(solve_1("ugknbfddgicrmopn"), 1);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve_1("aaa"), Solution::U8(1));
+        assert_eq!(solve_1("aaa"), 1);
     }
     #[test]
     fn example1_3() {
-        assert_eq!(solve_1("jchzalrnumimnmhp"), Solution::U8(0));
+        assert_eq!(solve_1("jchzalrnumimnmhp"), 0);
     }
     #[test]
     fn example1_4() {
-        assert_eq!(solve_1("haegwjzuvuyypxyu"), Solution::U8(0));
+        assert_eq!(solve_1("haegwjzuvuyypxyu"), 0);
     }
     #[test]
     fn example1_5() {
-        assert_eq!(solve_1("dvszwmarrgswjxmb"), Solution::U8(0));
+        assert_eq!(solve_1("dvszwmarrgswjxmb"), 0);
     }
 
     #[test]
     fn example2_1() {
-        assert_eq!(solve_2("qjhvhtzxzqqjkmpb"), Solution::U8(1));
+        assert_eq!(solve_2("qjhvhtzxzqqjkmpb"), 1);
     }
     #[test]
     fn example2_2() {
-        assert_eq!(solve_2("xxyxx"), Solution::U8(1));
+        assert_eq!(solve_2("xxyxx"), 1);
     }
     #[test]
     fn example2_3() {
-        assert_eq!(solve_2("uurcxstgmygtbstg"), Solution::U8(0));
+        assert_eq!(solve_2("uurcxstgmygtbstg"), 0);
     }
     #[test]
     fn example2_4() {
-        assert_eq!(solve_2("ieodomkazucvgmuy"), Solution::U8(0));
+        assert_eq!(solve_2("ieodomkazucvgmuy"), 0);
     }
 }

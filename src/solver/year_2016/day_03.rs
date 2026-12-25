@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2016,
     day: 3,
     title: "Squares With Three Sides",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let mut possible_triangles = 0;
 
     for line in input.lines() {
@@ -26,10 +26,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(possible_triangles)
+    possible_triangles
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let mut possible_triangles = 0;
 
     // The input is still explored line-by-line, which causes three triangles to be built
@@ -68,7 +68,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(possible_triangles)
+    possible_triangles
 }
 
 #[cfg(test)]
@@ -77,6 +77,6 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("5 10 25"), Solution::U8(0));
+        assert_eq!(solve_1("5 10 25"), 0);
     }
 }

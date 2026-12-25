@@ -1,13 +1,13 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 2,
     title: "Red-Nosed Reports",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let mut safe_reports = 0;
 
     for line in input.lines() {
@@ -20,10 +20,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(safe_reports)
+    safe_reports
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let mut safe_reports = 0;
 
     for line in input.lines() {
@@ -46,7 +46,8 @@ fn solve_2(input: &str) -> Solution {
             }
         }
     }
-    Solution::U32(safe_reports)
+
+    safe_reports
 }
 
 fn is_report_safe(values: impl Iterator<Item = u32>, ignore_index: Option<usize>) -> bool {
@@ -116,7 +117,7 @@ mod test {
 8 6 4 4 1
 1 3 6 7 9"
             ),
-            Solution::U8(2)
+            2
         );
     }
 
@@ -132,7 +133,7 @@ mod test {
 8 6 4 4 1
 1 3 6 7 9"
             ),
-            Solution::U8(4)
+            4
         );
     }
 }

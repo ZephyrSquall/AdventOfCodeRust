@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 6,
     title: "Probably a Fire Hazard",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     // One million bools is too large to fit on the stack (testing shows it causes stack overflows),
     // so use Box to allocate on the heap instead.
     let mut lights = vec![[false; 1000]; 1000].into_boxed_slice();
@@ -46,10 +46,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(count)
+    count
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     // One million u32s is too large to fit on the stack (testing shows it causes stack overflows),
     // so use Box to allocate on the heap instead.
     let mut lights = vec![[0; 1000]; 1000].into_boxed_slice();
@@ -108,7 +108,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(brightness)
+    brightness
 }
 
 // Take a string of coordinates from the input e.g. "101,202" and parse it into two integers.
@@ -151,29 +151,23 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(
-            solve_1("turn on 0,0 through 999,999"),
-            Solution::U32(1_000_000)
-        );
+        assert_eq!(solve_1("turn on 0,0 through 999,999"), 1_000_000);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve_1("toggle 0,0 through 999,0"), Solution::U16(1000));
+        assert_eq!(solve_1("toggle 0,0 through 999,0"), 1000);
     }
     #[test]
     fn example1_3() {
-        assert_eq!(solve_1("turn off 499,499 through 500,500"), Solution::U8(0));
+        assert_eq!(solve_1("turn off 499,499 through 500,500"), 0);
     }
 
     #[test]
     fn example2_1() {
-        assert_eq!(solve_2("turn on 0,0 through 0,0"), Solution::U8(1));
+        assert_eq!(solve_2("turn on 0,0 through 0,0"), 1);
     }
     #[test]
     fn example2_2() {
-        assert_eq!(
-            solve_2("toggle 0,0 through 999,999"),
-            Solution::U32(2_000_000)
-        );
+        assert_eq!(solve_2("toggle 0,0 through 999,999"), 2_000_000);
     }
 }

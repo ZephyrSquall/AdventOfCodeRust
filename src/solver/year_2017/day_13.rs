@@ -1,14 +1,14 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 13,
     title: "Packet Scanners",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let (mut firewall, greatest_depth) = get_firewall(input);
     let mut total_severity = 0;
 
@@ -18,10 +18,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(total_severity)
+    total_severity
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     struct Packet {
         delay: u32,
         depth: u8,
@@ -43,7 +43,7 @@ fn solve_2(input: &str) -> Solution {
 
         for packet in &mut packets {
             if packet.depth == greatest_depth {
-                return Solution::U32(packet.delay);
+                return packet.delay;
             }
 
             packet.depth += 1;
@@ -136,7 +136,7 @@ mod test {
 4: 4
 6: 4"
             ),
-            Solution::U8(24)
+            24
         );
     }
 
@@ -150,7 +150,7 @@ mod test {
 4: 4
 6: 4"
             ),
-            Solution::U8(10)
+            10
         );
     }
 }

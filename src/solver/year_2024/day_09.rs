@@ -1,14 +1,14 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 9,
     title: "Disk Fragmenter",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     // Each element of the disk vector represents a block on the disk. Some(id) represents a file
     // with that id occupying that block, and None represents a block of free space.
     let mut disk = Vec::new();
@@ -66,10 +66,10 @@ fn solve_1(input: &str) -> Solution {
         checksum += position * id;
     }
 
-    Solution::USize(checksum)
+    checksum
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> usize {
     // File represents a contiguous sequence of blocks with the same purpose. It can be either a
     // file with a given id (in which case the id Option will be Some(id)), or free space (in which
     // case the id Option will be None).
@@ -183,7 +183,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::USize(checksum)
+    checksum
 }
 
 #[cfg(test)]
@@ -192,11 +192,11 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("2333133121414131402"), Solution::U16(1928));
+        assert_eq!(solve_1("2333133121414131402"), 1928);
     }
 
     #[test]
     fn example2_1() {
-        assert_eq!(solve_2("2333133121414131402"), Solution::U16(2858));
+        assert_eq!(solve_2("2333133121414131402"), 2858);
     }
 }

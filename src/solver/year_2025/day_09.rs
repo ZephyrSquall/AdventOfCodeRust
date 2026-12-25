@@ -1,11 +1,11 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2025,
     day: 9,
     title: "Movie Theater",
-    part_solvers: &[solve_1],
+    part_solvers: &[&solve_1],
 };
 
 struct Position {
@@ -24,7 +24,7 @@ impl Position {
     }
 }
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u64 {
     let red_tile_positions = input
         .lines()
         .map(|line| {
@@ -53,7 +53,7 @@ fn solve_1(input: &str) -> Solution {
         .max()
         .expect("There should be at least one combination of red tile positions");
 
-    Solution::U64(largest_rectangle)
+    largest_rectangle
 }
 
 #[cfg(test)]
@@ -74,7 +74,7 @@ mod test {
 2,3
 7,3"
             ),
-            Solution::U8(50)
+            50
         );
     }
 }

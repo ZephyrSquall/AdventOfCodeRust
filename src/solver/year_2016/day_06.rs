@@ -1,4 +1,4 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 use std::cmp::{max_by_key, min_by_key};
 
@@ -6,7 +6,7 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2016,
     day: 6,
     title: "Signals and Noise",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
 // The only difference between part 1 and part 2 is whether we're looking for the letter with the
@@ -15,14 +15,14 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
 // reducing function for each specific part solver. Letter counts come from a hash map of char keys
 // (the letter) to u32 values (how many of that letter was counted), so they have the type (char,
 // u32).
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> String {
     fn reducing_function(acc: (char, u32), letter_count: (char, u32)) -> (char, u32) {
         max_by_key(acc, letter_count, |letter_count| letter_count.1)
     }
     solve(input, reducing_function)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> String {
     fn reducing_function(acc: (char, u32), letter_count: (char, u32)) -> (char, u32) {
         min_by_key(acc, letter_count, |letter_count| letter_count.1)
     }
@@ -32,7 +32,7 @@ fn solve_2(input: &str) -> Solution {
 fn solve<F: FnMut((char, u32), (char, u32)) -> (char, u32)>(
     input: &str,
     mut reducing_function: F,
-) -> Solution {
+) -> String {
     // Check the length of the message, then set up a vector of hash maps to track how many times
     // each letter occurs in each position.
     let message_len = input
@@ -64,9 +64,9 @@ fn solve<F: FnMut((char, u32), (char, u32)) -> (char, u32)>(
                 .expect("Each letter position should have a count for at least one letter")
                 .0
         })
-        .collect::<String>();
+        .collect();
 
-    Solution::String(corrected_message)
+    corrected_message
 }
 
 #[cfg(test)]
@@ -95,7 +95,7 @@ vrdear
 dvrsen
 enarar"
             ),
-            Solution::String("easter".to_string())
+            "easter"
         );
     }
 
@@ -121,7 +121,7 @@ vrdear
 dvrsen
 enarar"
             ),
-            Solution::String("advent".to_string())
+            "advent"
         );
     }
 }

@@ -1,22 +1,22 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 4,
     title: "High-Entropy Passphrases",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     solve(input, false)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     solve(input, true)
 }
 
-fn solve(input: &str, test_anagrams: bool) -> Solution {
+fn solve(input: &str, test_anagrams: bool) -> u32 {
     let mut valid_passphrase_count: u32 = 0;
 
     for line in input.lines() {
@@ -33,7 +33,7 @@ fn solve(input: &str, test_anagrams: bool) -> Solution {
         }
     }
 
-    Solution::U32(valid_passphrase_count)
+    valid_passphrase_count
 }
 
 fn word_match(word1: &str, word2: &str, test_anagrams: bool) -> bool {
@@ -56,35 +56,35 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("aa bb cc dd ee"), Solution::U8(1));
+        assert_eq!(solve_1("aa bb cc dd ee"), 1);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve_1("aa bb cc dd aa"), Solution::U8(0));
+        assert_eq!(solve_1("aa bb cc dd aa"), 0);
     }
     #[test]
     fn example1_3() {
-        assert_eq!(solve_1("aa bb cc dd aaa"), Solution::U8(1));
+        assert_eq!(solve_1("aa bb cc dd aaa"), 1);
     }
 
     #[test]
     fn example2_1() {
-        assert_eq!(solve_2("abcde fghij"), Solution::U8(1));
+        assert_eq!(solve_2("abcde fghij"), 1);
     }
     #[test]
     fn example2_2() {
-        assert_eq!(solve_2("abcde xyz ecdab"), Solution::U8(0));
+        assert_eq!(solve_2("abcde xyz ecdab"), 0);
     }
     #[test]
     fn example2_3() {
-        assert_eq!(solve_2("a ab abc abd abf abj"), Solution::U8(1));
+        assert_eq!(solve_2("a ab abc abd abf abj"), 1);
     }
     #[test]
     fn example2_4() {
-        assert_eq!(solve_2("iiii oiii ooii oooi oooo"), Solution::U8(1));
+        assert_eq!(solve_2("iiii oiii ooii oooi oooo"), 1);
     }
     #[test]
     fn example2_5() {
-        assert_eq!(solve_2("oiii ioii iioi iiio"), Solution::U8(0));
+        assert_eq!(solve_2("oiii ioii iioi iiio"), 0);
     }
 }

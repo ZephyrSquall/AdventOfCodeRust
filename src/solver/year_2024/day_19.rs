@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 19,
     title: "Linen Layout",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     // Recursively check all arrangement of towels to see if the pattern can be created from the
     // available towels.
     fn can_pattern_come_from_towels(
@@ -52,10 +52,10 @@ fn solve_1(input: &str) -> Solution {
             possible_patterns += 1;
         }
     }
-    Solution::U32(possible_patterns)
+    possible_patterns
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     // Recursively check all arrangement of towels to find the total number of valid arrangements.
     fn pattern_arrangements_from_towels(
         pattern: &[Stripe],
@@ -109,7 +109,7 @@ fn solve_2(input: &str) -> Solution {
         possible_arrangements +=
             pattern_arrangements_from_towels(&pattern, &towels, &mut FxHashMap::default(), 0);
     }
-    Solution::U64(possible_arrangements)
+    possible_arrangements
 }
 
 #[derive(PartialEq)]
@@ -179,7 +179,7 @@ bwurrg
 brgr
 bbrgwb"
             ),
-            Solution::U8(6)
+            6
         );
     }
 
@@ -199,7 +199,7 @@ bwurrg
 brgr
 bbrgwb"
             ),
-            Solution::U8(16)
+            16
         );
     }
 }

@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 14,
     title: "Disk Defragmentation",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let knot_hash_binaries = get_knot_hash_binaries(input);
 
     let mut used_squares = 0;
@@ -16,10 +16,10 @@ fn solve_1(input: &str) -> Solution {
         used_squares += knot_hash_binary.count_ones();
     }
 
-    Solution::U32(used_squares)
+    used_squares
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let knot_hash_binaries = get_knot_hash_binaries(input);
 
     // Primitive integers cannot be indexed to access their bits, so convert them to a vector of
@@ -60,7 +60,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(groups)
+    groups
 }
 
 // Take an input string, leverage Day 10 Part 2's solution to calculate its knot hash, then convert
@@ -71,7 +71,7 @@ fn get_knot_hash_binaries(input: &str) -> Vec<u128> {
 
     for row in 0..128 {
         let hash_input = format!("{input}-{row}");
-        let knot_hash = super::day_10::SOLVER.part_solvers[1](&hash_input).to_string();
+        let knot_hash = super::day_10::solve_2(&hash_input).to_string();
         let knot_hash_binary = u128::from_str_radix(&knot_hash, 16).expect("Error parsing hash");
 
         knot_hash_binaries.push(knot_hash_binary);
@@ -163,11 +163,11 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("flqrgnkx"), Solution::U16(8108));
+        assert_eq!(solve_1("flqrgnkx"), 8108);
     }
 
     #[test]
     fn example2_1() {
-        assert_eq!(solve_2("flqrgnkx"), Solution::U16(1242));
+        assert_eq!(solve_2("flqrgnkx"), 1242);
     }
 }

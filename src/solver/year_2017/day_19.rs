@@ -1,13 +1,13 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 19,
     title: "A Series of Tubes",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> String {
     // Pushes the letter in the grid at the given position into visited_letters, unless it's a
     // regular path character ('|', '-', or '+').
     fn update_visited_letters(
@@ -26,10 +26,10 @@ fn solve_1(input: &str) -> Solution {
     traverse_path(input, &mut update_visited_letters, &mut visited_letters);
     // Convert array of chars into String.
     let visited_letters = visited_letters.into_iter().collect();
-    Solution::String(visited_letters)
+    visited_letters
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     fn update_count(_: &[Vec<char>], count: &mut u32, _: usize, _: usize) {
         *count += 1;
     }
@@ -37,7 +37,7 @@ fn solve_2(input: &str) -> Solution {
     // Start count from 1 to include the step of entering the grid from outside the top of the grid.
     let mut count = 1;
     traverse_path(input, &mut update_count, &mut count);
-    Solution::U32(count)
+    count
 }
 
 // Builds the grid using the input, identifies the starting position, then traverses the path until
@@ -154,7 +154,7 @@ mod test {
      +B-+  +--+ 
                 "
             ),
-            Solution::String("ABCDEF".to_string())
+            "ABCDEF"
         );
     }
 
@@ -170,7 +170,7 @@ mod test {
      +B-+  +--+ 
                 "
             ),
-            Solution::U8(38)
+            38
         );
     }
 }

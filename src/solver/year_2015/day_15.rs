@@ -1,14 +1,14 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use std::cmp::max;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 15,
     title: "Science for Hungry People",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i32 {
     let ingredients = get_ingredients(input);
     let cookie = Ingredient {
         capacity: 0,
@@ -18,10 +18,10 @@ fn solve_1(input: &str) -> Solution {
         calories: 0,
     };
 
-    Solution::I32(find_highest_score(&ingredients, 100, false, 0, &cookie))
+    find_highest_score(&ingredients, 100, false, 0, &cookie)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i32 {
     let ingredients = get_ingredients(input);
     let cookie = Ingredient {
         capacity: 0,
@@ -31,7 +31,7 @@ fn solve_2(input: &str) -> Solution {
         calories: 0,
     };
 
-    Solution::I32(find_highest_score(&ingredients, 100, true, 0, &cookie))
+    find_highest_score(&ingredients, 100, true, 0, &cookie)
 }
 
 // The ingredients' names are not important, only their stats are.
@@ -204,7 +204,7 @@ mod test {
 Butterscotch: capacity -1, durability -2, flavor 6, texture 3, calories 8
 Cinnamon: capacity 2, durability 3, flavor -2, texture -1, calories 3"
             ),
-            Solution::U32(62_842_880)
+            62_842_880
         );
     }
 
@@ -216,7 +216,7 @@ Cinnamon: capacity 2, durability 3, flavor -2, texture -1, calories 3"
 Butterscotch: capacity -1, durability -2, flavor 6, texture 3, calories 8
 Cinnamon: capacity 2, durability 3, flavor -2, texture -1, calories 3"
             ),
-            Solution::U32(57_600_000)
+            57_600_000
         );
     }
 }

@@ -1,4 +1,4 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 use std::collections::VecDeque;
 
@@ -6,7 +6,7 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2023,
     day: 5,
     title: "If You Give A Seed A Fertilizer",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
 struct IdRange {
@@ -144,7 +144,7 @@ fn get_map_layers<'a>(line_block_iter: impl Iterator<Item = &'a str>) -> Vec<Vec
         .collect::<Vec<_>>()
 }
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u64 {
     fn map_single_layer(map_layer: &[Map], id: u64) -> u64 {
         for map in map_layer {
             if let Some(mapped_id) = map.map_seed(id) {
@@ -183,10 +183,10 @@ fn solve_1(input: &str) -> Solution {
         .min()
         .expect("There should be at least one location");
 
-    Solution::U64(lowest_location)
+    lowest_location
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     fn map_single_layer(
         map_layer: &[Map],
         mut id_range_queue: VecDeque<IdRange>,
@@ -237,7 +237,7 @@ fn solve_2(input: &str) -> Solution {
         .min()
         .expect("There should be at least one location range");
 
-    Solution::U64(lowest_location)
+    lowest_location
 }
 
 #[cfg(test)]
@@ -283,7 +283,7 @@ humidity-to-location map:
 60 56 37
 56 93 4"
             ),
-            Solution::U8(35)
+            35
         );
     }
 
@@ -326,7 +326,7 @@ humidity-to-location map:
 60 56 37
 56 93 4"
             ),
-            Solution::U8(46)
+            46
         );
     }
 }

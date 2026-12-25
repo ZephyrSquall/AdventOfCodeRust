@@ -1,10 +1,10 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2023,
     day: 6,
     title: "Wait For It",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
 fn get_ways_to_win(time: u64, distance: u64) -> u64 {
@@ -67,7 +67,7 @@ fn get_ways_to_win(time: u64, distance: u64) -> u64 {
     }
 }
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u64 {
     let mut line_iter = input.lines();
     let times = line_iter
         .next()
@@ -95,10 +95,10 @@ fn solve_1(input: &str) -> Solution {
         ways_to_win_product *= get_ways_to_win(time, distance);
     }
 
-    Solution::U64(ways_to_win_product)
+    ways_to_win_product
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     let mut line_iter = input.lines();
     let time = line_iter
         .next()
@@ -117,7 +117,7 @@ fn solve_2(input: &str) -> Solution {
         .parse()
         .expect("distance string should be a valid number after filtering non-digit characters");
 
-    Solution::U64(get_ways_to_win(time, distance))
+    get_ways_to_win(time, distance)
 }
 
 #[cfg(test)]
@@ -132,7 +132,7 @@ mod test {
 Time:      7  15   30
 Distance:  9  40  200"
             ),
-            Solution::U16(288)
+            288
         );
     }
 
@@ -144,7 +144,7 @@ Distance:  9  40  200"
 Time:      7  15   30
 Distance:  9  40  200"
             ),
-            Solution::U32(71503)
+            71503
         );
     }
 }

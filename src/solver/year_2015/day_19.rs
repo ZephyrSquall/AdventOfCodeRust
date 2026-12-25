@@ -1,4 +1,4 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 use rustc_hash::{FxHashMap, FxHashSet};
 
@@ -6,10 +6,10 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 19,
     title: "Medicine for Rudolph",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> usize {
     let (replacements, molecule) = get_replacements_and_molecule(input);
     let mut molecules_with_replacement = FxHashSet::default();
 
@@ -29,10 +29,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::USize(molecules_with_replacement.len())
+    molecules_with_replacement.len()
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i32 {
     // Solving this task in general has proven to be infeasible due to how quickly the tree of all
     // possibilities grows. Such a solution seems like it will inevitably take several minutes,
     // possibly hours to run. However, my puzzle input has certain patterns that seem intentional,
@@ -81,7 +81,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::I32(steps)
+    steps
 }
 
 // Parse the input into a hash map of replacement rules (keyed by the input atom with the value
@@ -182,7 +182,7 @@ O => HH
 
 HOH"
             ),
-            Solution::U8(4)
+            4
         );
     }
 
@@ -197,7 +197,7 @@ O => HH
 
 HOHOHO"
             ),
-            Solution::U8(7)
+            7
         );
     }
 

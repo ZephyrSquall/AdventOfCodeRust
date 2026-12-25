@@ -1,14 +1,14 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use std::cmp::Ordering;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 5,
     title: "Print Queue",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let (ordering_rules, update_iter) = get_ordering_rules_and_update_iter(input);
     let mut correctly_ordered_middle_page_sum = 0;
 
@@ -47,10 +47,10 @@ fn solve_1(input: &str) -> Solution {
         correctly_ordered_middle_page_sum += checked_pages[(checked_pages.len() - 1) / 2];
     }
 
-    Solution::U32(correctly_ordered_middle_page_sum)
+    correctly_ordered_middle_page_sum
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let (ordering_rules, update_iter) = get_ordering_rules_and_update_iter(input);
     let mut incorrectly_ordered_middle_page_sum = 0;
 
@@ -117,7 +117,7 @@ fn solve_2(input: &str) -> Solution {
         incorrectly_ordered_middle_page_sum += checked_pages[(checked_pages.len() - 1) / 2];
     }
 
-    Solution::U32(incorrectly_ordered_middle_page_sum)
+    incorrectly_ordered_middle_page_sum
 }
 
 #[derive(PartialEq)]
@@ -204,7 +204,7 @@ mod test {
 61,13,29
 97,13,75,29,47"
             ),
-            Solution::U8(143)
+            143
         );
     }
 
@@ -242,7 +242,7 @@ mod test {
 61,13,29
 97,13,75,29,47"
             ),
-            Solution::U8(123)
+            123
         );
     }
 }

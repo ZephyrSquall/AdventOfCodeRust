@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 17,
     title: "Spinlock",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u16 {
     let steps = input
         .parse::<usize>()
         .expect("Input should be single number");
@@ -29,10 +29,10 @@ fn solve_1(input: &str) -> Solution {
     // get the index of the value after 2017.
     index = (index + 1) % circular_buffer.len();
 
-    Solution::U16(circular_buffer[index])
+    circular_buffer[index]
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     // Due to the way the circular buffer is built, 0 will always remain the first value (any value
     // that would be inserted before it is instead inserted at the very end of the buffer). This
     // allows building the circular buffer to be skipped, as only the length of the buffer and the
@@ -56,7 +56,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(value_after_zero)
+    value_after_zero
 }
 
 #[cfg(test)]
@@ -65,6 +65,6 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("3"), Solution::U16(638));
+        assert_eq!(solve_1("3"), 638);
     }
 }

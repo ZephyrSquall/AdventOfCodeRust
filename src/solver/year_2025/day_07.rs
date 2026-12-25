@@ -1,4 +1,4 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 use std::collections::BTreeSet;
 
@@ -6,10 +6,10 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2025,
     day: 7,
     title: "Laboratories",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     // A BTreeSet automatically sorts itself and deduplicates elements, removing the need to do
     // these manually.
     let mut tachyon_beam_positions = BTreeSet::new();
@@ -44,10 +44,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(splits)
+    splits
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     // Unlike in part 1, beam position must now include vertical position as well, as the recursive
     // nature of this solution does not permit simply going down the tachyon manifold one time.
     #[derive(PartialEq, Eq, Hash, Clone)]
@@ -114,11 +114,11 @@ fn solve_2(input: &str) -> Solution {
     // Map to store the memoized results of recursive calls.
     let mut timeline_cache = FxHashMap::default();
 
-    Solution::U64(split_timeline(
+    split_timeline(
         &mut timeline_cache,
         &tachyon_manifold,
         &starting_tachyon_beam_position,
-    ))
+    )
 }
 
 #[cfg(test)]
@@ -147,7 +147,7 @@ mod test {
 .^.^.^.^.^...^.
 ..............."
             ),
-            Solution::U8(21)
+            21
         );
     }
 
@@ -173,7 +173,7 @@ mod test {
 .^.^.^.^.^...^.
 ..............."
             ),
-            Solution::U8(40)
+            40
         );
     }
 }

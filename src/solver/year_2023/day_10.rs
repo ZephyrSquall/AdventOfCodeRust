@@ -1,10 +1,10 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2023,
     day: 10,
     title: "Pipe Maze",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
 #[derive(Clone, Copy)]
@@ -191,7 +191,7 @@ impl Grid {
     }
 }
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let grid = Grid::new(input);
 
     let mut x = grid.starting_x;
@@ -221,10 +221,10 @@ fn solve_1(input: &str) -> Solution {
         direction = grid.get(x, y).next_direction_and_turn(direction).0;
     }
 
-    Solution::U32(step_count / 2)
+    step_count / 2
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     #[derive(Clone, PartialEq)]
     enum FillState {
         LoopPipe,
@@ -394,7 +394,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(filled_square_count)
+    filled_square_count
 }
 
 #[cfg(test)]
@@ -412,7 +412,7 @@ L|7||
 -L-J|
 L|-JF"
             ),
-            Solution::U8(4)
+            4
         );
     }
     #[test]
@@ -426,7 +426,7 @@ SJLL7
 |F--J
 LJ.LJ"
             ),
-            Solution::U8(8)
+            8
         );
     }
 
@@ -445,7 +445,7 @@ LJ.LJ"
 .L--J.L--J.
 ..........."
             ),
-            Solution::U8(4)
+            4
         );
     }
     #[test]
@@ -463,7 +463,7 @@ LJ.LJ"
 .L--JL--J.
 .........."
             ),
-            Solution::U8(4)
+            4
         );
     }
     #[test]
@@ -482,7 +482,7 @@ L--J.L7...LJS7F-7L7.
 ....FJL-7.||.||||...
 ....L---J.LJ.LJLJ..."
             ),
-            Solution::U8(8)
+            8
         );
     }
     #[test]
@@ -501,7 +501,7 @@ L---JF-JLJ.||-FJLJJ7
 L.L7LFJ|||||FJL7||LJ
 L7JLJL-JLJLJL--JLJ.L"
             ),
-            Solution::U8(10)
+            10
         );
     }
 }

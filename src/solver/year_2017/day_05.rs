@@ -1,21 +1,21 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 5,
     title: "A Maze of Twisty Trampolines, All Alike",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     solve(input, false)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     solve(input, true)
 }
 
-fn solve(input: &str, strange_jumps: bool) -> Solution {
+fn solve(input: &str, strange_jumps: bool) -> u32 {
     let mut jumps = Vec::new();
     for jump in input.lines() {
         let jump = jump.parse::<isize>().expect("Error parsing number");
@@ -37,7 +37,7 @@ fn solve(input: &str, strange_jumps: bool) -> Solution {
                     *jump += 1;
                 }
             }
-            None => return Solution::U32(step),
+            None => return step,
         }
     }
 }
@@ -57,7 +57,7 @@ mod test {
 1
 -3",
             ),
-            Solution::U8(5)
+            5
         );
     }
 
@@ -72,7 +72,7 @@ mod test {
 1
 -3",
             ),
-            Solution::U8(10)
+            10
         );
     }
 }

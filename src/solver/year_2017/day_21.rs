@@ -1,18 +1,18 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 21,
     title: "Fractal Art",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     solve(input, 5)
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     solve(input, 18)
 }
 
@@ -156,7 +156,7 @@ fn get_reconnected_grid(divided_grid: &Vec<Vec<Vec<Vec<bool>>>>) -> Vec<Vec<bool
     grid
 }
 
-fn solve(input: &str, iterations: u8) -> Solution {
+fn solve(input: &str, iterations: u8) -> u32 {
     // Construct a map containing all enhancement rules. For every enhancement rule in the puzzle
     // input, add all 8 variants of its input (all 4 rotations, plus all 4 rotations again but
     // flipped) so no further rotation and flipping is required to find matches. This also
@@ -219,7 +219,7 @@ fn solve(input: &str, iterations: u8) -> Solution {
             }
         }
     }
-    Solution::U32(pixel_count)
+    pixel_count
 }
 
 #[cfg(test)]
@@ -235,7 +235,7 @@ mod test {
 .#./..#/### => #..#/..../..../#..#",
                 2
             ),
-            Solution::U8(12)
+            12
         );
     }
 }

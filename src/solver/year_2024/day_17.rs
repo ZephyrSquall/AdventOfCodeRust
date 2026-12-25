@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use itertools::Itertools;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 17,
     title: "Chronospatial Computer",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> String {
     struct Registers {
         a: u32,
         b: u32,
@@ -190,14 +190,14 @@ fn solve_1(input: &str) -> Solution {
 
     // Convert the output integers into a string of digits separated by commas.
     let output_string = outputs.into_iter().join(",");
-    Solution::String(output_string)
+    output_string
 }
 
 // Possible truncation happens in the exponents of the .pow() methods. However, the values there
 // (roughly the number of digits in another number) aren't close to the maximum value a u32 could
 // hold, so truncation won't happen.
 #[allow(clippy::cast_possible_truncation)]
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u64 {
     // Solving this part in general for any possible input seems impractical and obviously not the
     // intended solution. For my own puzzle input, I was able to determine the answer is at least
     // 35,184,372,088,832 and at most 281,474,976,710,655 (8^15 and 8^16 - 1), which leaves
@@ -345,7 +345,7 @@ fn solve_2(input: &str) -> Solution {
         .fold(0, |acc, (place, digit)| {
             acc + digit * 8_u64.pow(place as u32)
         });
-    Solution::U64(register_a)
+    register_a
 }
 
 #[cfg(test)]
@@ -363,7 +363,7 @@ Register C: 0
 
 Program: 5,0,5,1,5,4"
             ),
-            Solution::String("0,1,2".to_string())
+            "0,1,2"
         );
     }
     #[test]
@@ -377,7 +377,7 @@ Register C: 0
 
 Program: 0,1,5,4,3,0"
             ),
-            Solution::String("4,2,5,6,7,7,7,7,3,1,0".to_string())
+            "4,2,5,6,7,7,7,7,3,1,0"
         );
     }
     #[test]
@@ -391,7 +391,7 @@ Register C: 0
 
 Program: 0,1,5,4,3,0"
             ),
-            Solution::String("4,6,3,5,6,3,5,2,1,0".to_string())
+            "4,6,3,5,6,3,5,2,1,0"
         );
     }
 

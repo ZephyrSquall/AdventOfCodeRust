@@ -1,4 +1,4 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use rustc_hash::FxHashMap;
 use std::collections::VecDeque;
 
@@ -6,10 +6,10 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2017,
     day: 25,
     title: "The Halting Problem",
-    part_solvers: &[solve_1],
+    part_solvers: &[&solve_1],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let blueprint = get_blueprint(input);
     let mut tape = Tape {
         slots: vec![false].into(),
@@ -33,7 +33,7 @@ fn solve_1(input: &str) -> Solution {
         };
     }
 
-    Solution::U32(tape.diagnostic_checksum())
+    tape.diagnostic_checksum()
 }
 
 struct Tape {
@@ -237,7 +237,7 @@ In state B:
     - Move one slot to the right.
     - Continue with state A."
             ),
-            Solution::U8(3)
+            3
         );
     }
 }

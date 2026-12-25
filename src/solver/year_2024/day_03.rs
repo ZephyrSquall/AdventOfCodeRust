@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 3,
     title: "Mull It Over",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     let mut sum_of_multiplications = 0;
 
     // A beginning of a valid multiplication instruction always starts with "mul(".
@@ -36,10 +36,10 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(sum_of_multiplications)
+    sum_of_multiplications
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     // The following enums track the next expected character in "mul(XXX,XXX)", "do()", and
     // "don't()".
     enum MulNext {
@@ -215,7 +215,7 @@ fn solve_2(input: &str) -> Solution {
         }
     }
 
-    Solution::U32(sum_of_multiplications)
+    sum_of_multiplications
 }
 
 #[cfg(test)]
@@ -226,7 +226,7 @@ mod test {
     fn example1_1() {
         assert_eq!(
             solve_1("xmul(2,4)%&mul[3,7]!@^do_not_mul(5,5)+mul(32,64]then(mul(11,8)mul(8,5))"),
-            Solution::U8(161)
+            161
         );
     }
 
@@ -234,7 +234,7 @@ mod test {
     fn example2_1() {
         assert_eq!(
             solve_2("xmul(2,4)&mul[3,7]!^don't()_mul(5,5)+mul(32,64](mul(11,8)undo()?mul(8,5))"),
-            Solution::U8(48)
+            48
         );
     }
 }

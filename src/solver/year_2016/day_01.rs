@@ -1,14 +1,14 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 use std::mem::swap;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2016,
     day: 1,
     title: "No Time for a Taxicab",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i32 {
     let mut position = Position { x: 0, y: 0 };
     let mut direction = Direction::North;
 
@@ -33,10 +33,10 @@ fn solve_1(input: &str) -> Solution {
         position.walk(distance, &direction);
     }
 
-    Solution::I32(position.x.abs() + position.y.abs())
+    position.x.abs() + position.y.abs()
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> i32 {
     // A line that is perfectly horizontal or vertical is fully-specified by just three points.
     struct Line {
         // start and end refer to the y-position for horizontal lines and x-position for vertical
@@ -131,7 +131,7 @@ fn solve_2(input: &str) -> Solution {
             // immediately-preceding line at the corner and can't intersect it any other way.
             for vertical_line in vertical_lines.iter().rev().skip(1) {
                 if let Some(intersection) = horizontal_line.intersects(vertical_line) {
-                    return Solution::I32(intersection.x.abs() + intersection.y.abs());
+                    return intersection.x.abs() + intersection.y.abs();
                 }
             }
             horizontal_lines.push(horizontal_line);
@@ -148,7 +148,7 @@ fn solve_2(input: &str) -> Solution {
 
             for horizontal_line in horizontal_lines.iter().rev().skip(1) {
                 if let Some(intersection) = vertical_line.intersects(horizontal_line) {
-                    return Solution::I32(intersection.x.abs() + intersection.y.abs());
+                    return intersection.x.abs() + intersection.y.abs();
                 }
             }
             vertical_lines.push(vertical_line);
@@ -210,19 +210,19 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("R2, L3"), Solution::U8(5));
+        assert_eq!(solve_1("R2, L3"), 5);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve_1("R2, R2, R2"), Solution::U8(2));
+        assert_eq!(solve_1("R2, R2, R2"), 2);
     }
     #[test]
     fn example1_3() {
-        assert_eq!(solve_1("R5, L5, R5, R3"), Solution::U8(12));
+        assert_eq!(solve_1("R5, L5, R5, R3"), 12);
     }
 
     #[test]
     fn example2_1() {
-        assert_eq!(solve_2("R8, R4, R4, R8"), Solution::U8(4));
+        assert_eq!(solve_2("R8, R4, R4, R8"), 4);
     }
 }

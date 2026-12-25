@@ -1,14 +1,14 @@
-use crate::solver::{AdventOfCode, Solution};
+use crate::solver::AdventOfCode;
 use rayon::prelude::*;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 4,
     title: "The Ideal Stocking Stuffer",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u32 {
     // Create a parallel iterator that loops over every possible u32 integer.
     let index = (0..u32::MAX)
         .into_par_iter()
@@ -30,10 +30,10 @@ fn solve_1(input: &str) -> Solution {
         })
         .expect("Should have found an index that produces a hash starting with five zeroes");
 
-    Solution::U32(index)
+    index
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> u32 {
     let index = (0..u32::MAX)
         .into_par_iter()
         .by_exponential_blocks()
@@ -45,7 +45,7 @@ fn solve_2(input: &str) -> Solution {
         })
         .expect("Should have found an index that produces a hash starting with six zeroes");
 
-    Solution::U32(index)
+    index
 }
 
 // This function is marked public so it can be reused for the Year 2016 Day 5 puzzle, which also
@@ -203,10 +203,10 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("abcdef"), Solution::U32(609_043));
+        assert_eq!(solve_1("abcdef"), 609_043);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve_1("pqrstuv"), Solution::U32(1_048_970));
+        assert_eq!(solve_1("pqrstuv"), 1_048_970);
     }
 }

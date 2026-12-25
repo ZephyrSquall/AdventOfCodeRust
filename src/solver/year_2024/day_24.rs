@@ -1,5 +1,5 @@
-use crate::solver::{AdventOfCode, Solution};
-use itertools::{repeat_n, Itertools};
+use crate::solver::AdventOfCode;
+use itertools::{Itertools, repeat_n};
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::{cmp::max, collections::BTreeSet};
 
@@ -7,10 +7,10 @@ pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2024,
     day: 24,
     title: "Crossed Wires",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> u64 {
     let (mut wire_values, mut pending_gates) = get_wire_values_and_gates(input);
 
     // Continue trying to execute gates until all gates are executed successfully. The retain method
@@ -34,7 +34,7 @@ fn solve_1(input: &str) -> Solution {
         }
     }
 
-    Solution::U64(decimal_output)
+    decimal_output
 }
 
 // Strangely, my part 2 current calculates that only six logic gates are incorrect. As it is
@@ -42,7 +42,7 @@ fn solve_1(input: &str) -> Solution {
 // means there must be an error in my solution. However, I have extensively checked my logic and
 // haven't found any faults, so for now I am stumped as to how I am somehow wrongly verifying at
 // least two incorrect gates.
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> String {
     let (initial_wire_values, mut gates) = get_wire_values_and_gates(input);
 
     let mut verified_gates = FxHashSet::default();
@@ -455,7 +455,7 @@ fn solve_2(input: &str) -> Solution {
     // Get the names of output wires that have been swapped (which are automatically sorted
     // alphabetically due to being stored in a BTreeSet) and join them to create the final output.
     let joined_swapped_output_wires = swapped_output_wires.iter().join(",");
-    Solution::String(joined_swapped_output_wires)
+    joined_swapped_output_wires
 }
 
 #[derive(Clone, PartialEq, Eq, Hash)]
@@ -574,7 +574,7 @@ x00 AND y00 -> z00
 x01 XOR y01 -> z01
 x02 OR y02 -> z02"
             ),
-            Solution::U8(4)
+            4
         );
     }
     #[test]
@@ -630,7 +630,7 @@ hwm AND bqk -> z03
 tgd XOR rvg -> z12
 tnw OR pbm -> gnj"
             ),
-            Solution::U16(2024)
+            2024
         );
     }
 

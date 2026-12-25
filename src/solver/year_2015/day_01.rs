@@ -1,13 +1,13 @@
-use crate::solver::{Solution, AdventOfCode};
+use crate::solver::AdventOfCode;
 
 pub const SOLVER: AdventOfCode = AdventOfCode {
     year: 2015,
     day: 1,
     title: "Not Quite Lisp",
-    part_solvers: &[solve_1, solve_2],
+    part_solvers: &[&solve_1, &solve_2],
 };
 
-fn solve_1(input: &str) -> Solution {
+fn solve_1(input: &str) -> i32 {
     let mut floor = 0;
     for bracket in input.chars() {
         if bracket == '(' {
@@ -16,10 +16,10 @@ fn solve_1(input: &str) -> Solution {
             floor -= 1;
         }
     }
-    Solution::I32(floor)
+    floor
 }
 
-fn solve_2(input: &str) -> Solution {
+fn solve_2(input: &str) -> usize {
     let mut floor = 0;
     let mut first_basement_entry_position = 0;
     for (index, bracket) in input.chars().enumerate() {
@@ -34,7 +34,7 @@ fn solve_2(input: &str) -> Solution {
             break;
         }
     }
-    Solution::USize(first_basement_entry_position)
+    first_basement_entry_position
 }
 
 #[cfg(test)]
@@ -43,47 +43,47 @@ mod test {
 
     #[test]
     fn example1_1() {
-        assert_eq!(solve_1("(())"), Solution::U8(0));
+        assert_eq!(solve_1("(())"), 0);
     }
     #[test]
     fn example1_2() {
-        assert_eq!(solve_1("()()"), Solution::U8(0));
+        assert_eq!(solve_1("()()"), 0);
     }
     #[test]
     fn example1_3() {
-        assert_eq!(solve_1("((("), Solution::U8(3));
+        assert_eq!(solve_1("((("), 3);
     }
     #[test]
     fn example1_4() {
-        assert_eq!(solve_1("(()(()("), Solution::U8(3));
+        assert_eq!(solve_1("(()(()("), 3);
     }
     #[test]
     fn example1_5() {
-        assert_eq!(solve_1("))((((("), Solution::U8(3));
+        assert_eq!(solve_1("))((((("), 3);
     }
     #[test]
     fn example1_6() {
-        assert_eq!(solve_1("())"), Solution::I8(-1));
+        assert_eq!(solve_1("())"), -1);
     }
     #[test]
     fn example1_7() {
-        assert_eq!(solve_1("))("), Solution::I8(-1));
+        assert_eq!(solve_1("))("), -1);
     }
     #[test]
     fn example1_8() {
-        assert_eq!(solve_1(")))"), Solution::I8(-3));
+        assert_eq!(solve_1(")))"), -3);
     }
     #[test]
     fn example1_9() {
-        assert_eq!(solve_1(")())())"), Solution::I8(-3));
+        assert_eq!(solve_1(")())())"), -3);
     }
 
     #[test]
     fn example2_1() {
-        assert_eq!(solve_2(")"), Solution::U8(1));
+        assert_eq!(solve_2(")"), 1);
     }
     #[test]
     fn example2_2() {
-        assert_eq!(solve_2("()())"), Solution::U8(5));
+        assert_eq!(solve_2("()())"), 5);
     }
 }
