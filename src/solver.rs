@@ -41,7 +41,8 @@ pub mod year_2024;
 pub mod year_2025;
 pub mod year_2026;
 
-pub const SOLVERS: [AdventOfCode; 101] = [
+pub const SOLVERS: [AdventOfCode; 102] = [
+    year_2026::day_02::SOLVER,
     year_2026::day_01::SOLVER,
     year_2025::day_09::SOLVER,
     year_2025::day_08::SOLVER,
